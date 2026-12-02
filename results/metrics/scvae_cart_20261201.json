@@ -1,0 +1,36 @@
+{
+  "reference": "/home/ubuntu/repro/trellis_deeper/typical_vehicle_cart_25/sample.glb",
+  "reference_vertices": 25167,
+  "reference_faces": 30195,
+  "reference_normalization": "centered, longest side 0.99999; prediction meshes retain the coordinate frame from this same conversion",
+  "samples_per_mesh": 1000000,
+  "squared_distance_threshold": 1e-08,
+  "seed": 20261201,
+  "metric": "paper Eq. 10 MD, Eq. 12-13 mesh F-score",
+  "predictions": {
+    "/home/ubuntu/repro/ovoxel_cart_20261201/teapot_256.ply": {
+      "md": 5.422459838939737e-09,
+      "md_times_1e6": 0.005422459838939737,
+      "reference_to_prediction_mean_squared": 4.6582865347708255e-09,
+      "prediction_to_reference_mean_squared": 6.186633143108648e-09,
+      "precision": 0.959226,
+      "recall": 0.959996,
+      "fscore": 0.9596108455363683,
+      "seconds": 1.7907068450003862,
+      "vertices": 345491,
+      "faces": 692246
+    },
+    "/home/ubuntu/repro/scvae_cart_20261201/shape_scvae_reconstruction.ply": {
+      "md": 1.2654917422895036e-07,
+      "md_times_1e6": 0.12654917422895035,
+      "reference_to_prediction_mean_squared": 1.2708349014493327e-07,
+      "prediction_to_reference_mean_squared": 1.2601485831296742e-07,
+      "precision": 0.386716,
+      "recall": 0.387594,
+      "fscore": 0.38715450221229225,
+      "seconds": 1.7652679290004016,
+      "vertices": 345491,
+      "faces": 693206
+    }
+  }
+}

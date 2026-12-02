@@ -1,0 +1,24 @@
+{
+  "reference": "/home/ubuntu/repro/trellis_custom_teapot/seed_1/sample.glb",
+  "reference_vertices": 5835,
+  "reference_faces": 9392,
+  "reference_normalization": "centered, longest side 0.99999; prediction meshes retain the coordinate frame from this same conversion",
+  "samples_per_mesh": 1000000,
+  "squared_distance_threshold": 1e-08,
+  "seed": 20261201,
+  "metric": "paper Eq. 10 MD, Eq. 12-13 mesh F-score",
+  "predictions": {
+    "/home/ubuntu/repro/scvae_teapot_512_20261201/shape_scvae_reconstruction.ply": {
+      "md": 1.6281398327278198e-09,
+      "md_times_1e6": 0.0016281398327278197,
+      "reference_to_prediction_mean_squared": 1.6300181045554244e-09,
+      "prediction_to_reference_mean_squared": 1.6262615609002151e-09,
+      "precision": 0.96638,
+      "recall": 0.966468,
+      "fscore": 0.9664239979967385,
+      "seconds": 2.163073693000115,
+      "vertices": 557498,
+      "faces": 1115216
+    }
+  }
+}

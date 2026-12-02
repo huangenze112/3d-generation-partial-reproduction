@@ -1,0 +1,3 @@
+﻿prompt,text,trellis_inference_seconds,trellis_export_seconds,trellis_glb_bytes,ar_mesh_tokens,ar_token_seconds,ar_sparse_coords,ar_surface_seconds,ar_export_seconds,ar_glb_bytes
+lantern,"Please generate a 3D mesh based on the prompt I provided: A brass lantern with four glass panels, a circular ring on top, and a square base.",6.962202095000066,15.244782138000119,1649096,1024,32.55214109900004,9338,4.071439400000031,18.008718163000026,1718652
+cart,"Please generate a 3D mesh based on the prompt I provided: A small wooden cart with four black wheels, an open rectangular cargo bed, and a long front handle.",6.535803359999591,15.439693138999246,1597372,1024,31.384754906000012,7974,3.5296395820000726,14.441819717000044,1662592

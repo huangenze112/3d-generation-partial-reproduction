@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,amsmath}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\renewcommand{\arraystretch}{1.12}
+
+\title{Three Routes in 3D Generation: Structured Latents, Native Voxels, and Reinforcement Learning}
+\author{Huang Enze}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This review examines TRELLIS, O-Voxel/TRELLIS.2, and AR3D-R1 through three questions: how to represent a 3D asset, how faithfully to reconstruct its geometry and material, and how to align a generated asset with a detailed text prompt. TRELLIS introduces a sparse structured latent that can be decoded into multiple 3D formats. O-Voxel/TRELLIS.2 replaces the multiview-feature-centered representation with a native sparse voxel representation of geometry and physically based material, compressed by separate sparse compression variational autoencoders (SC-VAEs). AR3D-R1 studies reward design and hierarchical reinforcement learning (RL) for autoregressive text-to-3D generation. We ran the authors' public examples: TRELLIS image-to-3D on the repository's T.png, O-Voxel conversion on the DamagedHelmet.glb sample, and the AR3D-R1 demo car prompt through one-step inference and surface export. We also ran TRELLIS text inference and O-Voxel shape SC-VAE reconstruction of three generated assets at two resolutions. The six O-Voxel reconstructions are evaluated with the paper's mesh-distance and F-score definitions. Higher resolution improves all three tested assets, whereas learned compression introduces additional distortion relative to direct conversion. Three shared-prompt visual cases reveal both successes and failures in fine-grained textual alignment. These are partial reproductions of public workflows; we did not run the papers’ complete benchmark suites, O-Voxel material branch, or AR3D-R1 RL ablations. The results therefore do not replicate the reported benchmark rankings or establish a causal benefit of RL.
+\end{abstract}
+
+\noindent\textbf{Keywords:} 3D generation; structured latent; sparse voxel; shape reconstruction; text alignment; partial reproduction.
+
+\section{Introduction}
+A text description specifies semantic properties but usually leaves the unseen geometry, topology, and material ambiguous. A single image supplies stronger visual evidence, yet cannot directly reveal the back of an object or its internal structure. A 3D generator must therefore choose a representation that can preserve the asset, a model that can generate that representation from incomplete conditions, and an evaluation protocol that distinguishes geometric fidelity from semantic correctness. These issues motivate the three papers studied here \cite{trellis,ovoxel,ar3d}.
+
+The papers should not be read as a single linear sequence of model upgrades. TRELLIS and O-Voxel/TRELLIS.2 have a clearer methodological lineage in sparse structured 3D generation. AR3D-R1 instead examines the optimization of text-conditioned autoregressive generation. Our contribution is to make this relationship explicit and to compare our own executable experiments with the \emph{actual scope} of each paper's claims. We use three evidence levels throughout: results reported by the authors, measurements from our runs, and qualitative observations from fixed renderings. We do not substitute one level for another.
+
+This distinction matters because a visually plausible example can be mistaken for proof of a model-level improvement. A successful GLB export confirms an inference path, but says little about the distribution of geometry errors. A mesh-distance number on one generated teapot is more informative, yet still does not reproduce a mean over hundreds of held-out assets. Finally, two outputs from different text-to-3D systems cannot isolate the effect of a reward algorithm. The review is therefore organized around four questions: \emph{what each model represents}; \emph{what its original evaluation actually establishes}; \emph{what our public-code experiments measure}; and \emph{which comparison remains scientifically valid after accounting for protocol differences}.
+
+The work is a course-oriented literature synthesis and reproduction audit, rather than a new 3D model. We did not design dedicated failure cases or a systematic negative experiment. Fixed-view images show some omitted prompt attributes, and the cart has a low shape-reconstruction F-score at $256^3$. The material branch and no-RL control were not run; the difference between our assets and the paper benchmarks is a protocol limitation, not a negative experimental result.
+
+\section{Methods in the Three Papers}
+\subsection{TRELLIS: a versatile structured latent}
+TRELLIS, \emph{Structured 3D Latents for Scalable and Versatile 3D Generation}, asks whether one generative latent can support different final representations instead of committing to one output type \cite{trellis}. Its Structured LATent (SLAT) combines the locations of occupied cells in a sparse 3D grid with local latent features. In representation learning, visual features extracted from multiview renderings are projected and aggregated into 3D. At generation time, rectified-flow transformers first produce the sparse structure and then generate the features supported on that structure. Decoders can subsequently produce meshes, 3D Gaussians, or radiance fields.
+
+This design separates the generation of coarse occupancy from the generation of local detail and makes a common latent space usable across output formats. The paper evaluates generation, reconstruction, and editing; its claims concern model quality over sizeable benchmark collections, not merely whether a single image or prompt produces a GLB. Our reproduced TRELLIS image-to-3D and text-to-3D runs demonstrate executable public inference and provide input assets for subsequent experiments. They do not reproduce the paper's aggregate quality rankings or its full multi-format evaluation.
+
+More formally, a SLAT is a set $z=\{(p_i,z_i)\}_{i=1}^{L}$, where $p_i$ is an active grid location and $z_i$ is a local feature vector. In the paper's default configuration the grid resolution is $64^3$ and the average number of active locations is about $20$K, far below the full grid size \cite{trellis}. The learned latent is built from multiview DINOv2 features and a sparse VAE. This makes appearance information available to a 3D generator, but the supervision still enters through rendered views. A structure absent from the images, an inconsistent back view, or material properties not recoverable from pixels can remain ambiguous. These are representation and observation limits, not errors that can be diagnosed from a single rendered front view.
+
+The two-stage flow model also explains why a public inference success should be interpreted narrowly. Stage one chooses where latent features can exist; stage two predicts their values. A downstream mesh decoder can fail differently from a Gaussian or radiance-field decoder even when the latent sample is shared. Our experiments save GLB meshes and camera renderings; they do not examine the Gaussian and radiance-field outputs or the paper's editing protocol. We therefore use TRELLIS as both an object generator and a baseline for prompt-level description, not as a source of replicated benchmark scores.
+
+\subsection{O-Voxel/TRELLIS.2: native geometry and material}
+\emph{Native and Compact Structured Latents for 3D Generation} introduces O-Voxel, a field-free sparse voxel structure intended to encode geometry and appearance directly from 3D assets \cite{ovoxel}. Its flexible dual grid represents surface intersections and local connectivity, including difficult open or enclosed structures. Material channels include physically based rendering (PBR) properties such as base color, metallic response, and roughness. Separate shape and material SC-VAEs compress these native representations. The complete TRELLIS.2 generation system predicts sparse structure, shape latent, and material latent in successive stages.
+
+Compared with TRELLIS, the main conceptual change is the source and meaning of the latent: native 3D geometry and PBR information are compressed explicitly, rather than relying primarily on multiview visual features and rendering supervision. The paper's evidence spans shape and material reconstruction as well as full image-conditioned generation. Our experiment reaches direct mesh--O-Voxel conversion and the official \emph{shape} SC-VAE encoder and decoder. It does not evaluate the material SC-VAE, PBR truth, or the complete image-to-3D generator. This distinction is central to interpreting the numbers below.
+
+O-Voxel can be written as a sparse set $f=\{(p_i,f_i^{\rm shape},f_i^{\rm mat})\}_{i=1}^{L}$. The flexible dual grid uses local connectivity and intersection information to represent topology that a single isosurface field may not faithfully preserve. Material features are aligned with the represented surface rather than baked into one view. This separation is useful for relighting and asset reuse, but it also creates distinct experimental questions: \emph{can the representation retain an input mesh?}; \emph{how much does shape compression lose?}; \emph{can the material branch reconstruct PBR channels?}; and \emph{does the complete conditional generator produce high-quality assets?} Our measurements answer the first two only.
+
+The paper reports a $16\times$ spatial downsampling design and a staged flow-based generator \cite{ovoxel}. Spatial downsampling is a design property of the compression hierarchy; it does not imply that every object's token count is exactly one sixteenth of its active voxel count. In our data the number of active voxels and latent tokens both vary substantially across objects. We consequently report actual counts instead of describing all six runs by a single compression ratio. We also separate direct conversion from learned reconstruction: the first tests the O-Voxel representation and conversion procedure, while the second additionally tests the trained encoder and decoder.
+
+\subsection{AR3D-R1: reward-guided text-to-3D generation}
+\emph{Are We Ready for RL in Text-to-3D Generation? A Progressive Investigation} studies a different bottleneck: a plausible 3D shape may still omit attributes or relations specified by text \cite{ar3d}. The paper investigates reward dimensions and models, variants of group-relative policy optimization (GRPO), token-level optimization, and the MME-3DR evaluation benchmark. Its hierarchical GRPO (Hi-GRPO) organizes optimization from global shape to finer detail with specialized reward signals. The released one-step path predicts discrete mesh tokens autoregressively and decodes them into a 3D output chain.
+
+We ran that public one-step path, including token decoding and surface export. This establishes that the released inference component works on our prompts. It does \emph{not} isolate the effect of the paper's RL algorithm: such a claim requires the same base model, prompts, and evaluator with and without RL. Comparing its output to TRELLIS-text changes both architecture and training history, so it is a descriptive comparison only.
+
+The paper's investigation is not simply ``add RL to a generator.'' Reward models may favor overall visual plausibility while missing explicit component counts, material adjectives, or spatial relations. Group-relative optimization compares multiple samples for a prompt, and token-level updates ask which part of an autoregressive sequence receives credit. Hi-GRPO further distinguishes global shape planning from local refinement with separate reward ensembles \cite{ar3d}. These choices are especially relevant in 3D because a shape that looks correct from one camera may contradict the prompt from another. The proposed MME-3DR benchmark probes abilities beyond an isolated image-text similarity score. Our three prompts are useful as error probes, but they are not a replacement for that benchmark.
+
+The released one-step path also differs from the full two-stage research narrative. In our implementation, discrete mesh tokens are decoded to sparse coordinates and a surface is exported with locally available components. This engineering path gives a concrete GLB for inspection; it does not expose the full training trajectory, the reward model evaluations, or a matched pre-RL checkpoint. We therefore avoid attributing individual visible details to Hi-GRPO even where the AR3D-R1 image appears closer to a prompt.
+
+\section{Technical Relationship and Comparison Framework}
+Table~\ref{tab:methods} summarizes the principal design decisions. The representation transition from TRELLIS to O-Voxel is an identifiable lineage; AR3D-R1 is a parallel development along the semantic-optimization axis. Thus ``technical evolution'' here means an expansion of the field's research focus, not an assertion that AR3D-R1 inherits O-Voxel or that all three papers share one backbone.
+
+The lineage can be understood as a sequence of questions rather than a sequence of leaderboard places. TRELLIS asks whether a sparse 3D latent can support versatile decoding. O-Voxel asks whether that sparse framework can carry more native geometric connectivity and physical material information while remaining compact. AR3D-R1 asks whether a text-conditioned generator can be optimized for the attributes people actually specify. A better representation does not automatically solve text alignment; a better reward does not automatically repair topology or PBR materials. The papers therefore target complementary failure modes.
+
+This separation also dictates valid comparisons. Within a given input asset, direct O-Voxel conversion versus shape SC-VAE reconstruction is a paired test of added compression distortion. Within one asset across $256^3$ and $512^3$, the resolution change is a paired observation, although several implementation details may covary with resolution. Across TRELLIS-text and AR3D-R1, the same prompt and camera reveal visible differences but not the causal effect of RL. Against a paper's table, matching the mathematical metric alone is insufficient if the dataset, model stage, and aggregation differ.
+
+\begin{table*}[t]
+\centering\small
+\caption{Different technical questions and the modules we actually executed.}
+\label{tab:methods}
+\begin{tabular}{p{2.45cm}p{3.45cm}p{3.45cm}p{3.45cm}}
+\toprule
+ & TRELLIS & O-Voxel/TRELLIS.2 & AR3D-R1\\
+\midrule
+Main question & Versatile generative 3D latent & Faithful native geometry and PBR material & Text alignment and RL reward design\\
+Representation & Sparse structure plus SLAT features & O-Voxel plus shape/material SC-VAE latents & Discrete autoregressive 3D mesh tokens\\
+Generation & Structure, then local latent & Structure, shape, then material & Tokens; hierarchical RL studied in the paper\\
+Executed here & Public image/text inference & Conversion and shape SC-VAE reconstruction & Released one-step inference and GLB export\\
+Not established here & Full benchmark ranking and multi-format metrics & Complete image-to-3D and material reconstruction & RL causal gain or full Hi-GRPO ablation\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproduction Protocol}
+\subsection{Assets, checkpoints, and evaluation}
+The public author-repository examples were executed separately from the three-asset shape study. Figure~\ref{fig:author-demos} shows the saved TRELLIS T.png image-conditioned output, the O-Voxel DamagedHelmet conversion output, and the AR3D-R1 demo car output. These are locally rendered outputs of released workflows, not extracted paper figures or matched benchmark examples.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{author_demo_evidence.png}
+\caption{Saved results from three public author-repository examples. Left: TRELLIS input and generated view; center: O-Voxel reconstructed helmet; right: AR3D-R1 car from the demo prompt. The workflows differ and these images carry no cross-paper quality score.}
+\label{fig:author-demos}
+\end{figure*}
+
+Our runs used one NVIDIA RTX 4090 with 24\,GB of GPU memory and the publicly accessible official repositories and checkpoints. The custom teapot originated from our own image-to-3D TRELLIS output; the lantern and cart came from earlier TRELLIS example runs. These are \emph{generated assets}, not ground-truth objects from the O-Voxel paper's Toys4K-PBR or Sketchfab test sets. Each was converted to O-Voxel at $256^3$ and $512^3$ resolution and then reconstructed using the official shape SC-VAE encoder and decoder. This gives six paired reconstruction trials. We kept the original mesh, direct-conversion mesh, shape latent, decoded mesh, logs, and rendered comparisons.
+
+For provenance, the checked repository revisions in our run records are TRELLIS \texttt{193e0502}, TRELLIS.2 \texttt{75fbf018}, and 3DGen-R1 \texttt{204b808c} (shortened hashes). We used the O-Voxel checkpoints named \texttt{shape\_enc\_next\_dc\_f16c32\_fp16} and \texttt{shape\_dec\_next\_dc\_f16c32\_fp16}. The experiment bundle contains command logs, scripts, per-object JSON, geometry assets, and the corrected depth figures. The exact full commit hashes and archive checksum are supplied in the accompanying data guide. Hardware and code provenance make the result auditable; they do not by themselves make a generated-asset sample representative of the paper's held-out test distribution.
+
+For each pair of reference and reconstructed meshes, we sample one million surface points from each side and calculate squared point-to-triangle-surface distances. Our metric script centers and scales the \emph{reference} mesh so that its longest bounding-box side is 0.99999; the converted and reconstructed meshes retain the coordinate frame produced from that same source. They are not independently recentered or rescaled before scoring. Following the paper's distance formula, the symmetric mesh distance is
+\begin{equation}
+\begin{aligned}
+ D(M,\widehat M) = {} & \frac{1}{2|P|}\sum_{p\in P}d(p,\widehat M)^2 \\
+ & + \frac{1}{2|Q|}\sum_{q\in Q}d(q,M)^2 .
+\end{aligned}
+\end{equation}
+where $P$ and $Q$ are sampled from $M$ and $\widehat M$, respectively, and $d$ is distance to the opposite triangular surface. We report $10^6D$ as in the paper's table. The F-score uses a squared-distance threshold of $10^{-8}$. A previous 50,000-point, unsquared diagnostic used a \emph{different} definition; its values must not be mixed with Table~\ref{tab:shape}.
+
+For the text cases, TRELLIS-text-xlarge generated structure and SLAT with 25 steps each. The released AR3D-R1 one-step checkpoint produced mesh tokens, followed by its public decoding chain and a local surface-generation component. We used the same English prompt string and seed 42 for both paths in each case. All models were run for inference; no new model was trained. The teapot, lantern, and cart are three examples, each at one seed, and are unsuitable for estimating population-level quality.
+
+We deliberately evaluate shape in normalized coordinates rather than through camera-dependent appearance. Surface samples are queried against triangles, not merely against another random point cloud; the latter would add a sampling-density floor even when two surfaces are identical. F-score at a fixed tolerance and squared MD offer complementary views: MD is sensitive to larger deviations, while F-score summarizes the proportion of points within a strict threshold. Neither metric checks whether a text prompt's colors or object-part relations are satisfied. Likewise, a favorable two-view rendering can conceal an incorrect back, interior, or wheel count. These measurement distinctions prevent a single score from being used as a proxy for all three papers' goals.
+
+\subsection{Shape reconstruction: what changed in our reproduction}
+Earlier work stopped at direct mesh--O-Voxel--mesh conversion. The present run adds \emph{learned} shape compression and decoding, making it closer to the reconstruction part of the O-Voxel paper. Table~\ref{tab:shape} reports both stages. Direct-conversion distance diagnoses representation/discretization error; SC-VAE distance includes the additional error of lossy learned compression.
+
+\begin{table*}[t]
+\centering\small
+\caption{Our six shape trials. MD is mesh distance $\times 10^6$; lower is better. F-score is higher-is-better. These are our generated assets, not the paper's test set.}
+\label{tab:shape}
+\begin{tabular}{lrrrrr}
+\toprule
+Asset & Resolution & Active voxels & Shape tokens & Direct MD & SC-VAE MD / F-score\\
+\midrule
+Teapot & $256^3$ & 139,336 & 506 & 0.001073 & 0.013579 / 0.7709\\
+Teapot & $512^3$ & 557,498 & 2,148 & 0.000113 & 0.001628 / 0.9664\\
+Lantern & $256^3$ & 156,611 & 540 & 0.003247 & 0.042960 / 0.6873\\
+Lantern & $512^3$ & 627,456 & 2,225 & 0.000382 & 0.004139 / 0.9414\\
+Cart & $256^3$ & 345,491 & 884 & 0.005422 & 0.126549 / 0.3872\\
+Cart & $512^3$ & 1,388,684 & 4,301 & 0.000390 & 0.010306 / 0.8284\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Figure~\ref{fig:stages} visualizes the six measured rows in Table~\ref{tab:shape}. The paper averages are intentionally excluded from this plot because their assets and preprocessing are different.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{ovoxel_own_results.png}
+\caption{Our direct-conversion and shape SC-VAE reconstruction MD on three generated assets, at two voxel resolutions. Logarithmic scale; lower is better. This is a within-run stage comparison, not a paper-versus-ours benchmark.}
+\label{fig:stages}
+\end{figure*}
+
+All three assets show lower SC-VAE MD and higher F-score at $512^3$ than at $256^3$. The $512^3$ MD is 12.0\%, 9.6\%, and 8.1\% of its $256^3$ counterpart for teapot, lantern, and cart, respectively. At either resolution, SC-VAE MD exceeds direct-conversion MD in these examples. The cart at $256^3$ is particularly difficult (F-score 0.3872); increasing resolution raises it to 0.8284. These statements describe the six measured cases, not an expected improvement on arbitrary assets. Figure~\ref{fig:teapot} shows a fixed-camera geometry view; it does not test PBR material.
+
+The compression penalty is visible in every paired row, but its size is not constant. At $256^3$, the cart's shape reconstruction is substantially worse than its direct conversion, consistent with a more articulated asset placing stronger demands on the latent bottleneck. At $512^3$, its F-score recovers considerably. We cannot attribute that gap exclusively to the number of wheels or to a single topology feature, because the cart differs from the teapot and lantern in several ways. The safe inference is narrower: for this input and checkpoint, increased voxel resolution and latent capacity coincide with a much more faithful reconstructed surface.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.87\linewidth]{teapot_geometry.png}
+\caption{Our teapot geometry comparison at a common camera: input mesh, direct O-Voxel conversion, and shape SC-VAE reconstruction. The diagnostic image shows geometry/depth, not material quality.}
+\label{fig:teapot}
+\end{figure*}
+
+The O-Voxel paper reports, for its $512^3$ shape SC-VAE, MD$\times10^6=0.0323$ and F-score $=0.888$ averaged over 473 Toys4K-PBR assets; on 90 Sketchfab Featured assets it reports 0.1572 and 0.613 \cite{ovoxel}. Our distance formula, threshold, and surface sample count follow the paper, but exact preprocessing equivalence is unverified: the paper says meshes are normalized to a unit cube, whereas our code anchors both results to the normalized source frame. The dataset, objects, and selection protocol also differ. Consequently, a smaller numerical value for one of our teapots is \emph{not} evidence that our system outperforms the authors' result. Our three-object table cannot be called a reproduction of either published mean.
+
+The paper's shape-reconstruction table additionally reports outer-surface geometry and normal-map metrics; material reconstruction is evaluated separately. We calculate none of those additional metrics. Our input meshes were produced by TRELLIS rather than sampled from the O-Voxel training-disjoint evaluation sets; their complexity and surface regularity may be systematically different. Moreover, the paper's full image-conditioned generation experiment evaluates a model that predicts an asset from an image, whereas our shape test starts from an existing mesh. Conflating reconstruction with conditional generation would overstate the amount of the paper reproduced. The comparison is therefore a \emph{protocol audit}: the formulas agree, but the population and task do not.
+
+\subsection{Shared text prompts: observable alignment}
+We compared public TRELLIS-text and AR3D-R1 one-step outputs on the same prompts: (i) a turquoise ceramic teapot with a curved spout, C-shaped handle, and orange lid; (ii) a brass lantern with four glass panels, a circular top ring, and a square base; and (iii) a wooden cart with four black wheels, an open rectangular bed, and a long front handle. The two new AR3D-R1 outputs each contain 1,024 mesh tokens; their decoded sparse-coordinate counts are 9,338 for the lantern and 7,974 for the cart. These counts are implementation records, not quality scores.
+
+In the teapot rendering, TRELLIS gives a smooth pot but misses the orange lid; AR3D-R1 better suggests the specified colors yet adds protrusions and a rough surface. In the lantern rendering, the AR3D-R1 output more visibly expresses the square body, glass panels, ring, and base, whereas the TRELLIS output resembles a traditional oil lamp. In the cart rendering, TRELLIS visibly captures an open bed and dark wheels, while AR3D-R1 more visibly captures the forward handle; two fixed views do not determine the exact wheel count. Figures~\ref{fig:lantern} and~\ref{fig:cart} show the same-camera comparisons. These are human observations of selected views, not blinded ratings or official benchmark values.
+
+The observations support an attribute-level reading rather than a winner-take-all ranking. A prompt can be decomposed into object class, global silhouette, local component presence, component count, color, material, and relations among parts. The lantern example favors the AR3D-R1 output on several visible component attributes, while the teapot example exposes its surface artifacts and the cart example leaves the wheel count unresolved. No single image confirms true PBR behavior, mechanical connectivity, or hidden geometry. We therefore record positive and negative attributes separately, as shown in Appendix~\ref{app:prompts}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{lantern_text_comparison.png}
+\caption{Our lantern prompt comparison. Both outputs were rendered at a shared camera; visual agreement with individual prompt attributes is descriptive.}
+\label{fig:lantern}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{cart_text_comparison.png}
+\caption{Our cart prompt comparison under the same rendering protocol. Hidden geometry cannot be verified from these views.}
+\label{fig:cart}
+\end{figure*}
+
+\section{What Our Results Do and Do Not Test}
+Table~\ref{tab:claims} directly contrasts the papers' principal claims with our evidence. The key distinction is between an \emph{executable module} and a \emph{published system-level result}. In particular, our O-Voxel shape measurements are more informative than a file-format conversion demonstration, but they do not include material SC-VAE, PBR rendering, or full image-conditioned generation. Our text cases show observable attribute differences but cannot identify an RL effect.
+
+\begin{table*}[t]
+\centering\small
+\caption{Published scope versus evidence from our runs.}
+\label{tab:claims}
+\begin{tabular}{p{2.25cm}p{5.25cm}p{5.25cm}}
+\toprule
+Paper & Published scope & Evidence and limit in this work\\
+\midrule
+TRELLIS & Scalable structured latent, generation and reconstruction, several output formats, benchmark comparisons & Author T.png image demo plus text inference and GLB assets; no full benchmark or cross-format aggregate evaluation\\
+O-Voxel & Native shape/PBR representation, SC-VAE reconstruction, complete staged generation, evaluations on Toys4K-PBR and Sketchfab & Author DamagedHelmet conversion demo plus three generated assets at two resolutions with paper-defined geometry metrics; no paper test set, material SC-VAE, or complete generation\\
+AR3D-R1 & Reward and algorithm investigation, Hi-GRPO, MME-3DR, text-to-3D evaluation & Author demo car and selected-prompt one-step inference; no same-base no-RL control, full ablation, or official benchmark\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The AR3D-R1 repository's evaluation procedure expects ground-truth multiview renderings and camera transforms for each object. Our self-authored prompts do not have this reference set. Computing a CLIP score from two presentation views would change the protocol and should not be reported as reproduction of the paper's CLIP result. Likewise, the same seed across two different models does not make their training data, latent representations, or sampling stochasticity equivalent. It simply documents one controlled input choice.
+
+\subsection{An error taxonomy for future comparisons}
+The three studies expose four distinct error sources. First, \emph{observation ambiguity} arises when a single input view omits the object's back, interior, or material response. Second, \emph{representation and compression error} occurs between the source mesh, direct voxel conversion, and decoded SC-VAE mesh; our paired geometry metrics measure parts of this chain. Third, \emph{conditional generation error} arises when the model samples an implausible shape or misses a requested text attribute. Fourth, \emph{evaluation error} arises when a view-limited or dataset-mismatched metric is interpreted beyond its scope. These mechanisms can coexist, so improving one layer should not be described as a universal improvement in 3D generation.
+
+For a practical review, this taxonomy suggests a minimal evidence package. Each geometry claim should identify the source asset, normalization, resolution, checkpoint, metric formula, and raw outputs. Each text-alignment claim should retain the exact prompt, seed, camera, and multiple views; a causal RL claim additionally needs a matched no-RL model. Each cross-paper quantitative comparison needs compatible datasets and aggregation. Our bundle meets the first set for three assets and provides a traceable prompt case study for the second, but does not meet the conditions for causal or population-level ranking.
+
+\FloatBarrier
+
+\section*{Limitations}
+The principal limitations are sample size ($n=3$ assets and three text prompts), generated rather than benchmark ground truth, a single seed per prompt, selected render views, and access only to some public checkpoints. For O-Voxel, a stronger reproduction would run the released shape evaluation on the authors' test split with the same preprocessing and aggregate statistic, then add material SC-VAE and the full TRELLIS.2 pipeline if accessible. For AR3D-R1, a causal test requires matched base checkpoints with and without RL, a fixed prompt set, multiview references and transforms, and the repository's evaluator. For TRELLIS, systematic assessment would require the paper's datasets and metrics across output formats. These are concrete next steps; their absence is reported rather than silently filled with proxy numbers.
+
+There are further threats to validity. A single RTX 4090 differs from the hardware used to report some paper runtimes, so timings should not be compared as speed rankings. The teapot was chosen from our own image-conditioned generation, while the lantern and cart were prior examples rather than a randomized sample. The matched prompt text does not control architecture, training corpus, or decoding implementation. Visual judgments were made from fixed camera views by the authors of this review, without blinded raters or a preregistered scoring rubric. Finally, only the shape branch of O-Voxel was measured; conclusions about metallic, roughness, opacity, and relighting channels remain untested.
+
+\section{Conclusion}
+The three papers clarify two connected directions in 3D generation. TRELLIS makes a sparse structured latent versatile enough for multiple 3D outputs. O-Voxel/TRELLIS.2 makes native geometry and PBR material more central to that sparse framework and adds compact shape/material compression. AR3D-R1 studies how reward design and hierarchical RL can improve the alignment of autoregressive text-to-3D outputs. Our experiments substantiate executable portions of all three public codebases and quantify a six-case O-Voxel shape trade-off between compression and fidelity. They also demonstrate that visible text-attribute success varies by prompt and model. The defensible conclusion is therefore a well-documented partial reproduction and a clarified technical relationship, not a reproduced benchmark ranking or proof of RL gains.
+
+\section*{Reproducibility note}
+The accompanying \texttt{DATA\_GUIDE.md} identifies the raw CSV/JSON, GLB/PLY/VXZ assets, logs, scripts, and original three PDFs. The data bundle also records repository revisions and the SHA-256 of the main experiment archive. Figures in this article are from our own experiments; original paper figures remain in the cited PDFs.
+
+\begin{thebibliography}{9}
+\bibitem[Tang et~al.(2026)]{ar3d} Yiwen Tang, Zoey Guo, Kaixin Zhu, Ray Zhang, Qizhi Chen, Dongzhi Jiang, Junli Liu, Bohan Zeng, Haoming Song, Delin Qu, Tianyi Bai, Dan Xu, Wentao Zhang, and Bin Zhao. 2026. Are We Ready for RL in Text-to-3D Generation? A Progressive Investigation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2512.10949}.
+\bibitem[Xiang et~al.(2025)]{trellis} Jianfeng Xiang, Zelong Lv, Sicheng Xu, Yu Deng, Ruicheng Wang, Bowen Zhang, Dong Chen, Xin Tong, and Jiaolong Yang. 2025. Structured 3D Latents for Scalable and Versatile 3D Generation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2412.01506}.
+\bibitem[Xiang et~al.(2026)]{ovoxel} Jianfeng Xiang, Xiaoxue Chen, Sicheng Xu, Ruicheng Wang, Zelong Lv, Yu Deng, Hongyuan Zhu, Yue Dong, Hao Zhao, Nicholas Jing Yuan, and Jiaolong Yang. 2026. Native and Compact Structured Latents for 3D Generation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2512.14692}.
+\end{thebibliography}
+
+\appendix
+\section{Exact prompts and claim ledger}\label{app:prompts}
+The three exact input strings, including their final periods, were:
+\begin{enumerate}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A turquoise ceramic teapot with a curved spout, a C-shaped handle, and an orange lid.}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A brass lantern with four glass panels, a circular ring on top, and a square base.}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A small wooden cart with four black wheels, an open rectangular cargo bed, and a long front handle.}
+\end{enumerate}
+All three were run with seed 42. The same seed value across different models documents the input setting, not equivalent random noise.
+
+Our claim ledger distinguishes four levels. \emph{Executed}: the public code produced the stated files. \emph{Measured}: a named script computed a metric from stored input and output meshes. \emph{Observed}: an attribute was visible in one of the fixed-camera images. \emph{Not established}: a paper-level claim would require inaccessible checkpoints, a missing benchmark split, or matched controls. The six-row geometry table is measured evidence; the lantern and cart comparisons are observed evidence; a claim that Hi-GRPO caused an improvement is not established.
+
+
+
+\section{Reproduction record and source files}\label{app:record}
+The six rows in Table~\ref{tab:shape} come from the accompanying summary CSV. Each decoded result has a metric JSON beside its PLY. The direct $512^3$ teapot metric is stored in the $256^3$ teapot metric JSON, which evaluated both direct meshes. The named metric script uses one million sampled points per mesh, seed 20261201 by default, point-to-triangle distances squared, and an F-score threshold of $10^{-8}$ on squared distance. The values are rounded from the CSV, not transcribed from the paper. The paired direct-conversion and decoded meshes are compared with the same generated source asset. Exact filenames are indexed in \texttt{REPORT\_ATTACHMENTS.md}.
+
+The prompt records are \texttt{text\_prompt\_stats.csv}, per-output \texttt{*\_stats.json}, exported GLBs, and fixed-camera comparison images. TRELLIS and TRELLIS.2 revisions are \texttt{193e0502} and \texttt{75fbf018}; 3DGen-R1 is \texttt{204b808c}. These are shortened commit hashes; full hashes and the archive checksum are in \texttt{DATA\_GUIDE.md}. The attached paper PDFs are the sources for author-reported results. We ran the three authors' public demo workflows described above; the full benchmark suites, material branch, and RL ablations were not run, so this appendix reports no scores for those evaluations.
+
+\section{Protocol differences and submission evidence}\label{app:protocol}
+The O-Voxel article specifies unit-cube normalization, one million samples, and the MD/F-score formulas. Our script implements the latter two but uses source-anchored normalization as described in the reproduction protocol. The authors' exact normalization implementation was not verified, so our values are within-run comparisons, not matched benchmark measurements. Source assets are three self-selected TRELLIS outputs rather than 473 or 90 held-out assets. The $256^3$ and $512^3$ settings also change latent counts, so the measured difference cannot be assigned solely to resolution.
+
+For a course report, the useful supplementary package contains the three paper PDFs; code revisions and checkpoint names; exact prompts, seeds, and metric settings; source and resulting geometry assets; per-run JSON/CSV and terminal logs; and figures whose captions distinguish measurements from visual observations. The accompanying \texttt{REPORT\_ATTACHMENTS.md} maps these items to files and marks absent evidence explicitly.
+
+\end{document}

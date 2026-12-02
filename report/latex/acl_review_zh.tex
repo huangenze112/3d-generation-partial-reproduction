@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{fontspec,xeCJK}
+% 中文对照稿用 XeLaTeX 编译；英文正式稿见 acl_review_en.tex。
+\IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont{Microsoft YaHei}}{\setCJKmainfont{FandolSong-Regular}}
+\usepackage{graphicx,booktabs,array,amsmath}
+\usepackage{placeins}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\renewcommand{\arraystretch}{1.12}
+
+\title{三维生成的三条技术路线：结构化潜变量、原生体素与强化学习}
+\author{Huang Enze}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文从三个问题比较 TRELLIS、O-Voxel/TRELLIS.2 与 AR3D-R1：怎样表示三维资产，怎样忠实地重建几何与材质，以及怎样使生成结果符合细粒度文字描述。TRELLIS 提出可解码为多种三维格式的稀疏结构化潜变量；O-Voxel/TRELLIS.2 转向原生稀疏体素中的几何与物理材质表示，并用形状和材质两套稀疏压缩变分自编码器（SC-VAE）压缩；AR3D-R1 研究自回归文字生成三维中的奖励设计与分层强化学习。我们按作者公开示例实际运行了三条流程：TRELLIS 使用仓库自带 T.png 做图生 3D；O-Voxel 使用 DamagedHelmet.glb 做网格与 O-Voxel 表示转换；AR3D-R1 使用作者 demo 的汽车提示完成单阶段推理和表面导出。此外还运行 TRELLIS 文生推理，以及三个资产在两种分辨率下的 O-Voxel 转换与形状 SC-VAE 重建。六次 O-Voxel 重建按论文的 Mesh Distance 和 F-score 定义评估。三个资产在更高分辨率下都更接近输入，但学习型压缩相对直接转换增加了误差。三个共同提示词的可视化既有具体属性得到满足的例子，也有遗漏。由于租用 GPU 虚拟机费用较高且预算有限，我们优先运行可公开执行的关键流程，没有完成三篇论文的完整 benchmark、O-Voxel 材质评测与 AR3D-R1 RL 消融。本文给出的是有原始数据支持的\textbf{部分复现}，不能重现论文总体指标，也不能证明强化学习带来的因果收益。
+\end{abstract}
+
+\noindent\textbf{关键词：}三维生成；结构化潜变量；稀疏体素；形状重建；文本对齐；部分复现。
+
+\section{引言}
+文字描述给出语义要求，却通常无法唯一确定看不见的几何、拓扑与材质。单张图片提供较强的外观信息，但不能直接展示物体背面或内部结构。因此，三维生成同时涉及三个选择：用什么表示承载资产，怎样在不完整条件下生成这种表示，以及怎样判断形状保真与文字符合程度。本文所讨论的三篇论文分别推动了这些问题的不同侧面\cite{trellis,ovoxel,ar3d}。
+
+不能把三篇论文简单写成同一模型逐年升级。TRELLIS 与 O-Voxel/TRELLIS.2 在稀疏结构化生成框架上具有较清楚的方法承接关系；AR3D-R1 的主线则是文字条件下的自回归生成与优化目标。本文一方面解释这种技术关系，另一方面把我们实际运行的实验与\textbf{论文原本的主张范围}对照。全文区分三种证据：论文作者报告的数据、我们自行测出的数据、固定视角图片上的人工观察；不把三者混写。
+
+这种区分很重要。一张看起来合理的图片不能证明模型整体更强；成功导出 GLB 只能说明推理链可运行，不能说明几何误差在测试集上的分布。一个自选茶壶的 MD 数字比图片更可复核，却仍无法替代几百个未见资产的均值。两个不同文字生成系统之间即使使用同一提示，也无法单独识别奖励算法的作用。因此，本文依次追问：\textbf{各模型表示什么、原文评测实际证明什么、我们的公开代码实验测到了什么、剩下哪些比较在协议差异下仍然成立}。
+
+本文是课程综述与复现实验审计，不提出新的三维模型。本次没有设计专门的失败案例或系统性负面实验。固定视角图片中可以观察到个别提示属性遗漏；推车在 $256^3$ 下的形状重建 F-score 较低。材质分支和无 RL 对照没有运行，自选资产与原文测试集不一致属于评测条件差异，不能当作负面实验结果。
+
+\section{三篇论文的方法}
+\subsection{TRELLIS：多格式共享的结构化潜变量}
+TRELLIS 的完整题目是\textit{Structured 3D Latents for Scalable and Versatile 3D Generation}。论文的问题是：能否先学习一个统一的可生成潜空间，再按需要输出 Mesh、3D Gaussian 或 Radiance Field，而不在生成前就被单一格式限制\cite{trellis}？其 Structured LATent（SLAT）由稀疏三维网格中的活跃位置和局部特征组成。在表示学习阶段，模型先从资产的多视角渲染图提取视觉特征，再把特征投影并聚合到三维；在生成阶段，两级 rectified-flow transformer 先预测稀疏结构，再预测结构上承载的局部特征，最后由不同解码器导出资产。
+
+这种设计把粗结构与局部细节的生成分开，同时让不同输出格式共用一个潜空间。论文还评估生成、重建和编辑，因此其结论依赖较大规模测试集上的整体结果。我们运行的官方图生和文生公开权重证明推理链能够执行，也为后续实验提供输入 GLB；但未复现论文的总体质量排名与多格式汇总评测。
+
+形式上，SLAT 可写为 $z=\{(p_i,z_i)\}_{i=1}^{L}$，其中 $p_i$ 是活跃网格位置，$z_i$ 是局部特征向量。原文默认网格为 $64^3$，平均活跃位置约 $20$K，远少于完整三维网格\cite{trellis}。潜空间通过多视角 DINOv2 特征与稀疏 VAE 学习，因而可把外观信息交给三维生成器；但监督仍主要来自渲染视图。图片没有展示的内部结构、背面细节和无法从像素确定的物理材质，仍可能存在不确定性。这是表示与观察的边界，单个正面渲染图无法诊断。
+
+两阶段流模型也限定了我们能得出的结论：第一阶段决定哪些位置承载潜变量，第二阶段预测这些位置上的特征。即使使用同一个潜变量，Mesh、Gaussian 和 Radiance Field 解码器也可能产生不同失败模式。我们保存的是 GLB 与相机渲染图，没有重做其 Gaussian、Radiance Field 输出及编辑实验，故只把 TRELLIS 作为资产生成工具和文字案例基线，不把我们的结果当成论文排行榜复现。
+
+\subsection{O-Voxel/TRELLIS.2：原生几何与材质}
+\textit{Native and Compact Structured Latents for 3D Generation} 提出 O-Voxel，意在从原生三维数据直接表示几何与外观，而不主要依赖多视角图像特征\cite{ovoxel}。其 Flexible Dual Grid 在稀疏体素附近描述表面交叉与局部连接，针对开放表面、封闭内部等复杂结构；体素还承载基础颜色、金属度、粗糙度等 PBR 材质属性。形状与材质分别交给 SC-VAE 压缩。完整的 TRELLIS.2 生成系统依次预测稀疏结构、形状潜变量与材质潜变量。
+
+相比 TRELLIS，关键变化是潜变量的来源和语义：直接压缩原生三维几何和 PBR 信息，而不是主要聚合多视角视觉特征并依赖渲染监督。论文同时讨论形状重建、材质重建与完整图生三维。我们的实验覆盖网格与 O-Voxel 直接转换，以及官方\textbf{形状} SC-VAE 的编码和解码；没有完成材质 SC-VAE、PBR 真值评测或完整图像条件生成。下文的数字必须在这一范围内解释。
+
+O-Voxel 可写为稀疏集合 $f=\{(p_i,f_i^{\rm shape},f_i^{\rm mat})\}_{i=1}^{L}$。Flexible Dual Grid 通过局部连接和交叉信息表达单一等值面场难以忠实保留的拓扑，材质特征则与三维表面对应，而不是只烘焙进一个视角。这对重新打光和资产复用有意义，同时也拆出四个不同的实验问题：\textbf{表示能否保留输入网格、形状压缩丢失多少、材质分支能否重建 PBR 参数、完整条件生成器能否产出高质量资产}。我们的数字只回答前两个。
+
+原文报告了 $16\times$ 的空间下采样结构和分阶段流模型\cite{ovoxel}。这描述的是压缩层级的设计，不等于每个物体的 token 数都恰好是活跃体素的十六分之一。我们测得的活跃体素和潜变量 token 都随对象而明显变化，因此逐例报告实际数量。直接转换与学习型重建也分开统计：前者测试 O-Voxel 的表示与转换，后者额外测试已训练的编码器和解码器。
+
+\subsection{AR3D-R1：奖励驱动的文字生成三维}
+\textit{Are We Ready for RL in Text-to-3D Generation? A Progressive Investigation} 研究另一个瓶颈：三维结果即使形状大体合理，也可能遗漏文字指定的部件、颜色或关系\cite{ar3d}。论文系统比较奖励维度、奖励模型、GRPO 变体与 token 级优化，并提出 MME-3DR 评测。其 Hi-GRPO 从全局形状走向局部细节，使用针对性的奖励信号。已公开的单阶段链条以自回归方式预测离散 mesh token，随后解码并生成三维输出。
+
+我们运行了这条公开单阶段链，包括 token 解码和最终表面导出。这表明开放的推理模块可以在我们的提示词上运行，但\textbf{不能单独证明强化学习有效}。如果要识别 RL 的因果作用，需要同一基座模型在有／无 RL 两种设置下使用同一提示集和评测器。TRELLIS-text 与 AR3D-R1 模型结构和训练过程均不同，二者图片只能做描述性比较。
+
+AR3D-R1 的研究并非简单“给生成器加 RL”。一种奖励模型可能偏好整体好看，却忽略明确的部件数量、材质词和空间关系。组相对优化在同一提示下比较多个采样，token 级更新讨论自回归序列中的信用分配；Hi-GRPO 进一步用不同奖励集合分别处理全局形状和局部细节\cite{ar3d}。这些选择在三维中尤为重要：一个视角正确的形状可能在另一个视角违背提示。MME-3DR 则尝试检验单张图文相似度之外的能力。我们的三个自拟提示适合暴露错误，不构成对该 benchmark 的替代。
+
+公开单阶段推理链也不等于论文完整的两阶段训练叙事。我们把离散 mesh token 解码为稀疏坐标，再用本地公开组件导出表面，得到了可检查的 GLB；但这条工程链没有提供完整训练轨迹、奖励模型对照或同基座的 RL 前权重。因此，即使某张 AR3D-R1 图片更贴近提示，也不能把具体部件的出现归因于 Hi-GRPO。
+
+\section{技术演进与比较框架}
+表~\ref{tab:methods} 并列展示三篇论文的研究问题与我们实际运行到的部分。TRELLIS 到 O-Voxel 有可辨认的\textbf{表示技术承接}；AR3D-R1 代表\textbf{语义优化方向}。这里的“技术演进”指研究焦点的扩展，而不意味着 AR3D-R1 继承 O-Voxel，也不意味着三篇论文使用同一个骨干模型。
+
+这条脉络可以按“研究问题”理解，而不按排行榜名次理解。TRELLIS 问稀疏三维潜空间能否兼容多种解码输出；O-Voxel 问相近稀疏框架能否更忠实承载原生几何连接与物理材质，同时保持紧凑；AR3D-R1 问文字条件生成器能否针对用户真正指定的属性优化。更强的表示不会自动解决文本对齐，更强的奖励也不会自动修复拓扑或 PBR 材质。三篇论文针对的是互补的失败模式。
+
+这也决定了哪些比较有效。同一资产的直接转换与 SC-VAE 重建，是额外压缩误差的配对比较；同一资产的 $256^3$ 与 $512^3$ 是分辨率变化的配对观察，但一些实现细节可能同时变化。TRELLIS-text 与 AR3D-R1 输入相同文字并使用同相机，只能揭示可见差异，不能识别 RL 的因果作用。我们的指标公式即使与论文一致，若测试集、模型阶段和汇总口径不同，也不能与论文表格直接排位。
+
+\begin{table*}[t]
+\centering\small
+\caption{三篇论文的技术问题与本次实际运行范围。}
+\label{tab:methods}
+\begin{tabular}{p{2.45cm}p{3.45cm}p{3.45cm}p{3.45cm}}
+\toprule
+ & TRELLIS & O-Voxel/TRELLIS.2 & AR3D-R1\\
+\midrule
+核心问题 & 通用且可生成的三维潜变量 & 原生几何和 PBR 材质的保真表示 & 文本对齐和强化学习奖励设计\\
+中间表示 & 稀疏结构与 SLAT 特征 & O-Voxel 与形状／材质 SC-VAE 潜变量 & 离散自回归三维 mesh token\\
+生成组织 & 结构，再到局部特征 & 结构、形状、材质依次生成 & 生成 token；论文进一步研究分层 RL\\
+我们运行到 & 官方图生／文生推理 & 直接转换与形状 SC-VAE 重建 & 公开单阶段推理及 GLB 导出\\
+尚不能验证 & 完整 benchmark 排名和多格式指标 & 完整图生和材质重建 & RL 因果增益与完整 Hi-GRPO 消融\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{复现实验设计}
+\subsection{资产、权重与指标}
+作者仓库公开样例与三资产形状实验是两组不同输入。图~\ref{fig:author-demos} 展示我们保存的 TRELLIS 仓库 T.png 图生结果、O-Voxel DamagedHelmet 转换结果，以及 AR3D-R1 作者 demo 汽车提示词的生成结果。这些是实际运行公开流程后的本地渲染，不是从论文截取的原图，也不是同一测试集的横向评分。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{author_demo_evidence.png}
+\caption{三篇工作作者仓库公开样例的本地运行结果。左：TRELLIS 输入图与生成视图；中：O-Voxel 头盔重建；右：AR3D-R1 demo 汽车。三条流程任务不同，图像不提供跨论文质量排名。}
+\label{fig:author-demos}
+\end{figure*}
+
+实验使用一张显存为 24\,GB 的 NVIDIA RTX 4090，以及公开可取得的官方仓库与权重。自选茶壶来自我们先前以图片为输入运行 TRELLIS 得到的三维输出；灯笼和推车来自此前的 TRELLIS 示例。三者都是\textbf{生成资产}，不是 O-Voxel 论文 Toys4K-PBR 或 Sketchfab 测试集的真值对象。每个资产先在 $256^3$ 与 $512^3$ 两种分辨率下转换为 O-Voxel，再经官方形状 SC-VAE 编码和解码，共形成六组配对重建。我们保存原始网格、直接转换结果、形状潜变量、解码网格、日志及渲染图。
+
+为保证来源可追溯，运行记录中的代码提交短哈希为 TRELLIS \texttt{193e0502}、TRELLIS.2 \texttt{75fbf018} 和 3DGen-R1 \texttt{204b808c}。O-Voxel 使用的官方权重名称是 \texttt{shape\_enc\_next\_dc\_f16c32\_fp16} 与 \texttt{shape\_dec\_next\_dc\_f16c32\_fp16}。数据包保存命令日志、脚本、每个对象的 JSON、几何文件和修正后的深度图；完整提交哈希和主实验归档校验值见随附的数据说明。硬件和代码来源使实验可审计，但不会让自选的生成资产自动代表原文未见测试集。
+
+每对参考与还原网格各从表面采样 100 万点，计算点到另一侧\textbf{三角面}的平方距离。我们的指标脚本只将\textbf{原网格}居中，并把最长包围盒边缩放到 0.99999；转换结果和重建结果沿用从该原网格产生的坐标系，计算前不再各自重新居中、缩放。距离公式沿用原文定义，对称 Mesh Distance 为
+\begin{equation}
+\begin{aligned}
+ D(M,\widehat M) = {} & \frac{1}{2|P|}\sum_{p\in P}d(p,\widehat M)^2 \\
+ & + \frac{1}{2|Q|}\sum_{q\in Q}d(q,M)^2 .
+\end{aligned}
+\end{equation}
+其中 $P,Q$ 分别来自原网格 $M$ 与重建网格 $\widehat M$，$d$ 为到对侧三角面的距离。表中按论文方式报告 $10^6D$；F-score 使用平方距离阈值 $10^{-8}$。早先的 5 万点非平方距离诊断指标\textbf{定义不同}，不能与表~\ref{tab:shape} 的数值混用。
+
+文字实验中，TRELLIS-text-xlarge 在结构与 SLAT 两个阶段各运行 25 步；AR3D-R1 使用公开的单阶段检查点，先生成 mesh token，再经公开解码链和本地表面生成组件导出 GLB。同一对象给两个模型输入完全相同的英文提示词和 seed 42。所有运行均为推理，未训练新模型。茶壶、灯笼、推车各只有一个 seed，不足以估计总体质量分布。
+
+形状评测放在归一化坐标中，避免让相机、光照和材质影响几何数字。采样点查询的是另一侧\textbf{三角面}，而不只是另一组随机点；后者即使在两张相同网格上，也可能因为采样稀疏产生人为误差。MD 和固定阈值 F-score 提供互补信息：前者对较大的偏差敏感，后者概括严格阈值内的表面比例。但二者均不检查文字指定的颜色和部件关系。反过来，漂亮的两个视角也可能隐藏错误的背面、内部连接或车轮数量。因而不能用单一数字代替三篇论文所关心的所有质量维度。
+
+\subsection{形状重建：本次比早期实验多做了什么}
+早期工作停在网格--O-Voxel--网格的\textbf{直接转换}；本轮加入\textbf{学习型形状压缩与解码}，因此更接近 O-Voxel 论文的重建实验。表~\ref{tab:shape} 同时列出两段误差：直接转换 MD 主要反映表示与离散化误差；SC-VAE MD 还包括有损压缩所带来的误差。
+
+\begin{table*}[t]
+\centering\small
+\caption{我们的六次形状实验。MD 为 Mesh Distance $\times10^6$，越低越好；F-score 越高越好。输入不是原文测试集。}
+\label{tab:shape}
+\begin{tabular}{lrrrrr}
+\toprule
+资产 & 分辨率 & 活跃体素 & 形状 token & 直接转换 MD & SC-VAE MD / F-score\\
+\midrule
+茶壶 & $256^3$ & 139,336 & 506 & 0.001073 & 0.013579 / 0.7709\\
+茶壶 & $512^3$ & 557,498 & 2,148 & 0.000113 & 0.001628 / 0.9664\\
+灯笼 & $256^3$ & 156,611 & 540 & 0.003247 & 0.042960 / 0.6873\\
+灯笼 & $512^3$ & 627,456 & 2,225 & 0.000382 & 0.004139 / 0.9414\\
+推车 & $256^3$ & 345,491 & 884 & 0.005422 & 0.126549 / 0.3872\\
+推车 & $512^3$ & 1,388,684 & 4,301 & 0.000390 & 0.010306 / 0.8284\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+图~\ref{fig:stages} 将表~\ref{tab:shape} 的六组实测值画成分阶段误差图。因原文与我们的对象和预处理不同，原文均值没有混入同一柱状图。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{ovoxel_own_results.png}
+\caption{三个自选生成资产在两档体素分辨率下的直接转换和形状 SC-VAE 重建 MD。纵轴为对数尺度，越低越好；该图只比较我们实验内部两个处理阶段。}
+\label{fig:stages}
+\end{figure*}
+
+三个资产在 $512^3$ 下的 SC-VAE MD 均低于 $256^3$，F-score 均更高。茶壶、灯笼、推车的 $512^3$ MD 分别是 $256^3$ 的 12.0\%、9.6\%、8.1\%。在本次六个案例中，SC-VAE MD 均高于直接转换 MD，说明额外的学习型有损压缩带来了几何误差。推车的 $256^3$ 较难重建，F-score 只有 0.3872；提高分辨率后达到 0.8284。以上仅描述这六次实测，不能外推到任意资产。图~\ref{fig:teapot} 是统一相机下的几何示意，不衡量 PBR 材质。
+
+每组配对实验都能看见压缩代价，但代价大小并不恒定。$256^3$ 推车的重建与直接转换结果差距较大，说明更复杂的资产对潜变量瓶颈提出更高要求；到 $512^3$ 时，其 F-score 明显恢复。然而推车与茶壶、灯笼在许多属性上都不同，我们不能把差距单独归因于轮子数量或某一种拓扑结构。更稳妥的表述是：对这个输入和这组权重，提高体素分辨率及相应潜变量容量，与更忠实的表面重建同时出现。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.87\linewidth]{teapot_geometry.png}
+\caption{我们在统一相机下比较茶壶原网格、直接 O-Voxel 转换和形状 SC-VAE 重建；图中显示几何／深度，不表示材质质量。}
+\label{fig:teapot}
+\end{figure*}
+
+O-Voxel 原文对 $512^3$ 形状 SC-VAE 报告：473 个 Toys4K-PBR 资产的平均 MD$\times10^6=0.0323$、F-score$=0.888$；90 个 Sketchfab Featured 资产对应为 0.1572、0.613\cite{ovoxel}。我们的 MD/F-score 公式、阈值及表面采样数量参照原文，但\textbf{尚未核实预处理完全一致}：原文说网格需归一化到单位立方体，而我们的代码以归一化后的原网格为共同坐标锚点。对象、数据集和筛选流程也不同。即使某个茶壶的数值较小，\textbf{也不能由此宣称我们优于论文结果}；三对象表格并非原文均值的复现。
+
+原文形状重建表还列有外表面几何与法线图指标；材质重建在论文的其他部分单独评估。我们没有计算这些额外指标。我们的输入网格来自 TRELLIS，并非从 O-Voxel 训练排除的评测集中随机抽取，复杂度和表面规律性可能系统性不同。更重要的是，论文的完整图像条件生成评测测试“从图片预测资产”，而我们的形状测试从\textbf{现成网格}开始。若把重建称为完整条件生成的复现，就夸大了实验范围。因此，这里的论文对照是一项\textbf{协议审计}：数学公式相近，测试对象和任务却不同。
+
+\subsection{共同文字提示：能观察到什么}
+三个共同提示分别指定：（1）青绿色陶瓷茶壶、弯曲壶嘴、C 形把手和橙色壶盖；（2）黄铜灯笼、四块玻璃面板、顶部圆环和方形底座；（3）木质推车、四个黑轮、开放长方形车斗和长前把手。两条新增 AR3D-R1 输出各含 1,024 个 mesh token；灯笼解码为 9,338 个稀疏坐标，推车为 7,974 个。这些数字是推理记录，\textbf{不是质量指标}。
+
+茶壶图中，TRELLIS 的壶体较平整但未体现橙色壶盖；AR3D-R1 更接近指定颜色，但出现多余突起、表面也较粗糙。灯笼图中，AR3D-R1 的方形灯体、玻璃面板、顶环和底座更易识别；TRELLIS 输出则更像传统油灯。推车图中，TRELLIS 明显呈现开放车斗与深色车轮，AR3D-R1 更明显地呈现前伸把手；两个固定视角不能确认车轮的准确数量。图~\ref{fig:lantern} 与图~\ref{fig:cart} 展示统一相机比较。这些判断属于选定视角的人工观察，不是盲评结果或论文的官方 benchmark 分数。
+
+这些观察适合按属性拆解，不适合直接宣布一个模型获胜。提示词可拆成对象类别、整体轮廓、局部部件、部件数量、颜色、材质和部件关系。灯笼案例中 AR3D-R1 在若干可见部件上更贴合文字；茶壶案例暴露了它的表面伪影；推车案例仍无法判定准确轮数。任何一张图片也无法验证真实 PBR 行为、机械连接或隐藏几何。附录~\ref{app:prompts} 保留精确提示词，便于逐项复核。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{lantern_text_comparison.png}
+\caption{我们的灯笼共同提示词比较。两模型结果按统一相机渲染；对具体文字属性的符合程度仅作描述性判断。}
+\label{fig:lantern}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{cart_text_comparison.png}
+\caption{我们的推车共同提示词比较。仅凭这些视角不能核实不可见的几何部件。}
+\label{fig:cart}
+\end{figure*}
+
+\section{我们的结果与原文主张之间的差别}
+表~\ref{tab:claims} 直接对照论文主要主张与我们所拥有的证据。核心区别是\textbf{一个公开模块能运行}和\textbf{整套论文系统的指标得到复现}之间的差距。尤其是，O-Voxel 的形状指标已比文件格式转换更有研究价值，但它未覆盖材质 SC-VAE、PBR 渲染及完整图生流程；文字案例能发现可见属性失配，但不能隔离 RL 的作用。
+
+\begin{table*}[t]
+\centering\small
+\caption{论文研究范围与本次复现证据。}
+\label{tab:claims}
+\begin{tabular}{p{2.25cm}p{5.25cm}p{5.25cm}}
+\toprule
+论文 & 原文覆盖范围 & 我们的证据及其边界\\
+\midrule
+TRELLIS & 结构化潜空间、生成与重建、多种输出格式和 benchmark 比较 & 作者 T.png 图生样例、文生推理和 GLB；无完整测试集或跨格式汇总指标\\
+O-Voxel & 原生形状／PBR 表示、SC-VAE 重建、完整分阶段生成、Toys4K-PBR 与 Sketchfab 评测 & 作者 DamagedHelmet 转换样例，以及三个生成资产、两档分辨率的几何指标；无原文测试集、材质 SC-VAE 或完整生成\\
+AR3D-R1 & 奖励与算法研究、Hi-GRPO、MME-3DR、文字生成三维评测 & 作者 demo 汽车及自选提示的单阶段推理；无同基座无 RL 对照、完整消融或官方 benchmark\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+AR3D-R1 作者仓库的评测流程需要每个对象的多视角真值渲染图和相机变换。我们的自拟提示词没有这套参考数据。若仅拿两张展示图计算 CLIP，就改变了论文协议，不能写成原文 CLIP 分数的复现。同一个 seed 在两种不同模型里也不能消除训练数据、潜空间与随机采样机制的差异；它只是记录了一个尽量一致的输入设置。
+
+\subsection{后续比较所需的误差分类}
+三篇工作暴露出四类不同的误差。第一，\textbf{观察歧义}：单张输入图缺少背面、内部或材质响应。第二，\textbf{表示与压缩误差}：原网格、直接体素转换和 SC-VAE 解码网格之间的差异；我们的配对几何指标测到了其中一部分。第三，\textbf{条件生成误差}：采样出不合理的形状，或遗漏文字要求的属性。第四，\textbf{评测解释误差}：把少数视角或不同数据集的数值解释得超出其适用范围。四者可以同时存在，所以改进一层不能被表述为三维生成的所有问题都已改善。
+
+这套分类也给出最低限度的证据要求。几何主张应写明输入资产、归一化、分辨率、权重、指标公式和输出文件。文本对齐主张应保存精确提示词、seed、相机及多个视角；若要主张 RL 因果收益，还必须有同基座无 RL 对照。跨论文的定量比较还需要兼容的测试集和汇总方式。我们的数据包满足三对象几何实验的前一类要求，并为文字案例留下可检查记录，但不满足总体排名或因果归因的条件。
+
+\section*{局限}
+主要局限包括样本少（仅三个资产、三个提示词）、使用生成资产而非论文真值、每个提示仅一个 seed、仅看选定视角，以及部分检查点尚不能公开使用。更强的 O-Voxel 复现应在作者公布的测试划分、预处理与聚合统计上重跑形状指标，再在条件允许时补充材质 SC-VAE 和完整 TRELLIS.2 流程。AR3D-R1 的因果检验需要同基座的有／无 RL 权重、固定提示集、多视角真值和相机文件，以及作者评测器。TRELLIS 的系统评估还需要论文对应数据集与跨格式指标。这些是明确的后续任务，而不是可以用替代数字填补的空白。
+
+此外还存在有效性威胁：单张 RTX 4090 与论文部分运行时间所用硬件不同，耗时不宜当作模型速度排名；茶壶来自我们的自选图生结果，灯笼和推车是既有示例，并非随机样本；同提示词也不能控制架构、训练语料与解码链。图片观察来自本综述作者，未采用盲评或预先固定的评分规则。最后，本次只测 O-Voxel 的形状分支，金属度、粗糙度、不透明度和重新打光相关结论仍未验证。
+
+\section{结论}
+三篇论文呈现三维生成的两条相关发展方向。TRELLIS 建立能导出多种三维格式的稀疏结构化潜变量；O-Voxel/TRELLIS.2 在该类稀疏框架里强化原生几何与 PBR 材质，并引入紧凑的形状／材质压缩；AR3D-R1 研究奖励设计与分层强化学习如何改善自回归文字生成三维的对齐。本次实验验证了三篇论文公开代码的可运行部分，定量展示六个 O-Voxel 案例中的压缩与保真权衡，也显示可见文字属性的满足程度会随提示和模型变化。因而可靠的结论是\textbf{有证据链的部分复现与技术关系分析}，不是复现了论文整体排行榜，更不是证明了 RL 的增益。
+
+\section*{数据复核说明}
+随附的 \texttt{DATA\_GUIDE.md} 给出原始 CSV/JSON、GLB/PLY/VXZ、运行日志、脚本和三篇 PDF 的位置。数据包还记录代码版本和主实验压缩包的 SHA-256。本文三幅图来自我们自己的实验；论文原图可在所附论文 PDF 中查阅。
+
+\begin{thebibliography}{9}
+\bibitem[Tang et~al.(2026)]{ar3d} Yiwen Tang, Zoey Guo, Kaixin Zhu, Ray Zhang, Qizhi Chen, Dongzhi Jiang, Junli Liu, Bohan Zeng, Haoming Song, Delin Qu, Tianyi Bai, Dan Xu, Wentao Zhang, and Bin Zhao. 2026. Are We Ready for RL in Text-to-3D Generation? A Progressive Investigation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2512.10949}.
+\bibitem[Xiang et~al.(2025)]{trellis} Jianfeng Xiang, Zelong Lv, Sicheng Xu, Yu Deng, Ruicheng Wang, Bowen Zhang, Dong Chen, Xin Tong, and Jiaolong Yang. 2025. Structured 3D Latents for Scalable and Versatile 3D Generation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2412.01506}.
+\bibitem[Xiang et~al.(2026)]{ovoxel} Jianfeng Xiang, Xiaoxue Chen, Sicheng Xu, Ruicheng Wang, Zelong Lv, Yu Deng, Hongyuan Zhu, Yue Dong, Hao Zhao, Nicholas Jing Yuan, and Jiaolong Yang. 2026. Native and Compact Structured Latents for 3D Generation. In \emph{Proceedings of CVPR}. \url{https://arxiv.org/abs/2512.14692}.
+\end{thebibliography}
+
+\appendix
+\section{精确提示词与证据级别}\label{app:prompts}
+三条输入文字的完整字符串如下，包含结尾句点：
+\begin{enumerate}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A turquoise ceramic teapot with a curved spout, a C-shaped handle, and an orange lid.}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A brass lantern with four glass panels, a circular ring on top, and a square base.}
+\item \texttt{Please generate a 3D mesh based on the prompt I provided: A small wooden cart with four black wheels, an open rectangular cargo bed, and a long front handle.}
+\end{enumerate}
+三条均使用 seed 42。两个不同模型使用相同的 seed 数字，只记录输入设置，不代表随机噪声相同。
+
+本文把证据分为四级。\textbf{已运行}：公开代码产生了相应文件。\textbf{已测量}：明确的脚本从保存的输入和输出网格计算指标。\textbf{已观察}：固定相机图片上可见某个属性。\textbf{未证实}：要证明论文级别主张，还缺检查点、测试集或配对对照。六行几何表属于已测量证据；灯笼与推车图片对照属于已观察证据；“Hi-GRPO 导致增益”在本次实验中属于未证实。
+
+
+
+\section{复现记录与原始文件}\label{app:record}
+表~\ref{tab:shape} 六行数值来自 \texttt{deep\_results\_summary.csv}；每个解码结果都有同目录的 \texttt{paper\_geometry\_metrics.json} 和 \texttt{shape\_scvae\_reconstruction.ply}。茶壶 $512^3$ 的直接转换指标记录在茶壶 $256^3$ 目录的指标 JSON 中，该文件同时测了两个直接转换网格。计算脚本为 \texttt{repro\_paper\_mesh\_distance.py}：每侧采样 100 万点，默认随机种子 20261201，点到三角面距离取平方，F-score 的平方距离阈值为 $10^{-8}$。表中数值由 CSV 四舍五入而来，并非从论文抄取。直接转换和 SC-VAE 解码网格均与同一个生成资产配对比较。
+
+提示词记录包括 \texttt{text\_prompt\_stats.csv}、每个输出的 \texttt{*\_stats.json}、GLB 和固定相机对照图。TRELLIS、TRELLIS.2 与 3DGen-R1 的短提交哈希分别是 \texttt{193e0502}、\texttt{75fbf018}、\texttt{204b808c}；完整哈希与归档校验值见 \texttt{DATA\_GUIDE.md}。三篇原文 PDF 是论文报告数值的来源。三篇作者的公开示例流程均已运行；未运行的是官方完整 benchmark、O-Voxel 材质评测与 AR3D-R1 RL 消融，因此附录不报告这些评测的分数。
+
+\section{协议差异与提交附件}\label{app:protocol}
+O-Voxel 原文指定单位立方体归一化、100 万表面采样及 MD/F-score 公式。我们的脚本实现了后两项；归一化则以原网格为锚，具体见复现实验设计。尚未核实作者实现中的每一步归一化，因此表格适合本次配对比较，不是严格匹配的论文 benchmark。输入是三个自选 TRELLIS 生成资产，不是论文的 473 或 90 个未见资产。$256^3$ 与 $512^3$ 的潜变量数量也变化了，观察到的改进不能单独归因为分辨率。
+
+课程报告的有用附件应包含：三篇原文 PDF、代码版本和权重名称、精确提示词与种子、指标设置、输入和输出几何资产、每次运行的 JSON/CSV 与终端日志，以及明确标注测量和人工观察的三张图。随附的 \texttt{REPORT\_ATTACHMENTS.md} 将这些材料对应到文件，并明确列出未取得的证据。
+
+\end{document}
