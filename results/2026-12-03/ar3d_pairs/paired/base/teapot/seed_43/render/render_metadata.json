@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/rl_control_20261203/paired/base/teapot/seed_43/asset.glb",
+  "label": "base_teapot_seed_43",
+  "original_bounds": [
+    [
+      -0.4481479525566101,
+      -0.2565377950668335,
+      -0.4999251961708069
+    ],
+    [
+      0.49958038330078125,
+      0.2611897885799408,
+      0.5000663995742798
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.02571621537208557,
+    0.00232599675655365,
+    7.06017017364502e-05
+  ],
+  "normalization_scale": 1.0000084043255455,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

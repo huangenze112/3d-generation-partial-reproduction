@@ -1,0 +1,46 @@
+{
+  "item_id": "toybus_592_89246_179000",
+  "category": "toybus",
+  "sequence": "592_89246_179000",
+  "dataset": "CO3Dv2 single-sequence subset",
+  "dataset_repository": "https://github.com/facebookresearch/co3d",
+  "source_archives": [
+    "https://dl.fbaipublicfiles.com/co3dv2_231130/toybus_000_singlesequence.zip",
+    "https://dl.fbaipublicfiles.com/co3dv2_231130/toybus_001_singlesequence.zip"
+  ],
+  "license_file": "toybus/LICENSE",
+  "source_frame": "toybus/592_89246_179000/images/frame000081.jpg",
+  "source_mask": "toybus/592_89246_179000/masks/frame000081.png",
+  "source_image_sha256": "917a88744d57e214a0f9ec442105d6a91993b3aa76c4b2688be77f38e56144c4",
+  "source_mask_sha256": "68eb46266788229963f5d96b3453a75c1d428a286977dc6f535db45e4c2bf8c2",
+  "prepared_input_sha256": "85676eb9b9842f9fea8a3a51b60ee4d1bb597e16f26e25b34495361dd214fb3f",
+  "source_selection_score": 0.18851996527777778,
+  "preprocessing": {
+    "raw_size": [
+      1034,
+      1839
+    ],
+    "crop_box": [
+      59,
+      490,
+      1015,
+      1330
+    ],
+    "mask_bbox": [
+      157,
+      588,
+      917,
+      1232
+    ]
+  },
+  "heldout_views": [
+    {
+      "frame": "toybus/592_89246_179000/images/frame000145.jpg",
+      "sha256": "04a02180de49c2dfa1005db768cddf15075deda9f091d2c4e4410167534ab019"
+    },
+    {
+      "frame": "toybus/592_89246_179000/images/frame000014.jpg",
+      "sha256": "aeb170d4aff09bdb7433d89e222e5d84a757070bc3936f0241f98c1a11c1c716"
+    }
+  ]
+}

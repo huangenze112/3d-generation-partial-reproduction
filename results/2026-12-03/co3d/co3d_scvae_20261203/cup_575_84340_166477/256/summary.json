@@ -1,0 +1,14 @@
+{
+  "item_id": "cup_575_84340_166477",
+  "resolution": 256,
+  "seed": 42,
+  "direct_md_x1e6": 0.00034887024280669276,
+  "direct_fscore": 0.9973709948023353,
+  "scvae_seconds": 20.12836861100004,
+  "metric_seconds": 3.6405740959999093,
+  "latent_tokens": 727,
+  "scvae_md_x1e6": 0.009058318867778432,
+  "scvae_fscore": 0.8389794920829412,
+  "status": "ok",
+  "metric_sample_seed": 20261203
+}

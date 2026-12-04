@@ -1,0 +1,36 @@
+{
+  "reference": "/home/ubuntu/repro/co3d_trellis_20261203/toybus_592_89246_179000/seed_43/asset.glb",
+  "reference_vertices": 14786,
+  "reference_faces": 24632,
+  "reference_normalization": "centered, longest side 0.99999; prediction meshes retain the coordinate frame from this same conversion",
+  "samples_per_mesh": 1000000,
+  "squared_distance_threshold": 1e-08,
+  "seed": 20261203,
+  "metric": "paper Eq. 10 MD, Eq. 12-13 mesh F-score",
+  "predictions": {
+    "/home/ubuntu/repro/co3d_ovoxel_20261203/toybus_592_89246_179000/seed_43/256/teapot_256.ply": {
+      "md": 3.86174645099119e-07,
+      "md_times_1e6": 0.386174645099119,
+      "reference_to_prediction_mean_squared": 4.012956663073573e-07,
+      "prediction_to_reference_mean_squared": 3.710536238908807e-07,
+      "precision": 0.218643,
+      "recall": 0.205664,
+      "fscore": 0.21195499462417544,
+      "seconds": 2.0761447669997324,
+      "vertices": 197645,
+      "faces": 489796
+    },
+    "/home/ubuntu/repro/co3d_ovoxel_20261203/toybus_592_89246_179000/seed_43/512/teapot_512.ply": {
+      "md": 8.513887310499703e-08,
+      "md_times_1e6": 0.08513887310499703,
+      "reference_to_prediction_mean_squared": 6.063115113226393e-08,
+      "prediction_to_reference_mean_squared": 1.0964659507773015e-07,
+      "precision": 0.518433,
+      "recall": 0.587691,
+      "fscore": 0.5508937663462686,
+      "seconds": 4.022974146999786,
+      "vertices": 967345,
+      "faces": 2240790
+    }
+  }
+}

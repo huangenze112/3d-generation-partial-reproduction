@@ -1,0 +1,16 @@
+{
+  "item_id": "cup_575_84340_166477",
+  "category": "cup",
+  "seed": 43,
+  "input_glb_sha256": "916ccd7d2b37e37cfcbc1c80b65bea7d7029133c5b0b3e3a5da679952671258c",
+  "conversion_256_seconds": 5.560016518999873,
+  "vxz_256_bytes": 1012562,
+  "conversion_512_seconds": 10.521141143000023,
+  "vxz_512_bytes": 3364404,
+  "metrics_seconds": 6.768527985999754,
+  "md_x1e6_256": 0.00035182970041272457,
+  "fscore_256": 0.9972974963298314,
+  "md_x1e6_512": 4.971404160504302e-05,
+  "fscore_512": 0.9998479998789815,
+  "status": "ok"
+}

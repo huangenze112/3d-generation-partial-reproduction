@@ -1,0 +1,19 @@
+{
+  "stage": "TRELLIS_text_conditioned_surface_and_GLB_export",
+  "seed": 42,
+  "prompt": "Please generate a 3D mesh based on the prompt I provided: A deep red rose with smooth, gently curled petals, a long, slender green stem, and a minimalistic form without leaves or thorns.",
+  "input_sparse_coords": 2449,
+  "surface_pipeline": "/home/ubuntu/repro/3DGen-R1/ar3d_trellis_local",
+  "pipeline_config_sha256": "5c6fdf2992a2a863e7ca83ffd5455b53465991b52661d5906efa44438ff70da4",
+  "pipeline_load_seconds": 87.53017241700013,
+  "surface_generation_seconds": 3.698714982999718,
+  "GLB_export_seconds": 10.53719392899984,
+  "peak_allocated_gib": 10.556441307067871,
+  "raw_surface_vertices": 49702,
+  "raw_surface_faces": 99408,
+  "exported_vertices": 3891,
+  "exported_faces": 4585,
+  "GLB_bytes": 1409868,
+  "GLB_sha256": "f5b1548c9f0bf4046a5b138b1c1fcd33b43203e1a928d5f96bd45a78425cc7e9",
+  "raw_surface_sha256": "d7522a8aa103eb1a34f8483338f8fb18a9333a9452951d1a263607ab7d7791c0"
+}

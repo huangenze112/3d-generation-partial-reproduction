@@ -1,0 +1,12 @@
+{
+  "n_downloaded_independent_objects": 6,
+  "n_successful_generated_meshes": 12,
+  "n_objects_with_successful_meshes": 6,
+  "n_cases_512_lower_md": 12,
+  "mean_object_md_x1e6_256": 0.17047772362228616,
+  "mean_object_md_x1e6_512": 0.028314795210955188,
+  "mean_object_fscore_256": 0.6614268795998757,
+  "mean_object_fscore_512": 0.8488299851245301,
+  "metric_scope": "Input for O-Voxel is the TRELLIS generated mesh; MD/F-score measure conversion error, not image-to-3D correctness.",
+  "statistical_unit": "CO3D object sequence; multiple seeds from one sequence are correlated."
+}

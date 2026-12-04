@@ -1,0 +1,66 @@
+{
+  "remote_ar3d_rose_evidence.py": {
+    "bytes": 8317,
+    "sha256": "833907a28eb5fc3bbd3f764f13758c40292daba83705c3cdaa5c30b78b59a8a2"
+  },
+  "remote_render_rose_evidence.py": {
+    "bytes": 3319,
+    "sha256": "40f50c623556fb931be1fa878c45f66acb578ecb58b267542b68578a415dc4de"
+  },
+  "ar3d_evidence_20261203\\author_example.csv": {
+    "bytes": 629,
+    "sha256": "d90db5f0a6055071511515cf27481a80b8cd9d0697353767c0adba077357ae81"
+  },
+  "author_reference\\09566ece30a78b841ff9750abe8652b1841db0cfecc092da1f540bde33989532\\mesh.ply": {
+    "bytes": 409616,
+    "sha256": "ade910753cb0c50c6dc9eebce6d998cb723aceee136355de0094a66d031498fa"
+  },
+  "author_reference\\09566ece30a78b841ff9750abe8652b1841db0cfecc092da1f540bde33989532\\012.png": {
+    "bytes": 137767,
+    "sha256": "14874f5847a3429a6dbd70595415ce92473c7780e1f9ec3b239bc619fe6f8846"
+  },
+  "ar3d_evidence_20261203.tar.gz": {
+    "bytes": 5070509,
+    "sha256": "30c0becb058cef63003cf91299fd75c5c77e6c9e92778089dd6d48197a4229e7"
+  },
+  "ar3d_evidence_20261203\\rose_seed42\\raw_response.txt": {
+    "bytes": 10180,
+    "sha256": "0ee93018caef7652c93b40a857d7acb0590e0f45ac5dab02ee8303fd198d2d10"
+  },
+  "ar3d_evidence_20261203\\rose_seed42\\mesh_tokens.json": {
+    "bytes": 8112,
+    "sha256": "30c287dd8eebb0b5c78c0f29e78c5c106b0bb04ab6008d6631646c36bfbd012a"
+  },
+  "ar3d_evidence_20261203\\rose_seed42\\sparse_coords.npy": {
+    "bytes": 39312,
+    "sha256": "eed98719af302128bfe23465599837315507e0e3f87862f49fe8e155bc9c1e6a"
+  },
+  "ar3d_evidence_20261203\\rose_seed42\\surface_before_export.ply": {
+    "bytes": 1888947,
+    "sha256": "d7522a8aa103eb1a34f8483338f8fb18a9333a9452951d1a263607ab7d7791c0"
+  },
+  "ar3d_evidence_20261203\\rose_seed42\\generated_rose.glb": {
+    "bytes": 1409868,
+    "sha256": "f5b1548c9f0bf4046a5b138b1c1fcd33b43203e1a928d5f96bd45a78425cc7e9"
+  },
+  "ar3d_evidence_20261203\\rose_seed43\\raw_response.txt": {
+    "bytes": 10187,
+    "sha256": "b86b65b78e5ecec0edc8ee1672e665b8946aa5a694f8a60b92f99170cee6c105"
+  },
+  "ar3d_evidence_20261203\\rose_seed43\\mesh_tokens.json": {
+    "bytes": 8119,
+    "sha256": "460629e85eb5bb7d7c8230865e20795275b644c34781de3f7ceb880798a55df5"
+  },
+  "ar3d_evidence_20261203\\rose_seed43\\sparse_coords.npy": {
+    "bytes": 40672,
+    "sha256": "a001a3a6789320e24a683e6cf7586fcec159dcc1c386be6aaeed4ded4768d2f6"
+  },
+  "ar3d_evidence_20261203\\rose_seed43\\surface_before_export.ply": {
+    "bytes": 1800451,
+    "sha256": "2e8299857118a18877c5365218212d96d87efffd06a4f9575c500ee84b846534"
+  },
+  "ar3d_evidence_20261203\\rose_seed43\\generated_rose.glb": {
+    "bytes": 1399876,
+    "sha256": "adb197793698f642881c0fa2b28695ce262e60373c5ef577571a222c7bef542f"
+  }
+}

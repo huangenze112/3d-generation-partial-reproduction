@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_scvae_20261203/plant_247_26441_50907/256/shape_scvae_reconstruction.ply",
+  "label": "plant_247_26441_50907_256_scvae",
+  "original_bounds": [
+    [
+      -0.5003570914268494,
+      -0.37072113156318665,
+      -0.2903670072555542
+    ],
+    [
+      0.4989854097366333,
+      0.3687334656715393,
+      0.2903497815132141
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    -0.0006858408451080322,
+    -0.0009938329458236694,
+    -8.612871170043945e-06
+  ],
+  "normalization_scale": 1.0006579314256643,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

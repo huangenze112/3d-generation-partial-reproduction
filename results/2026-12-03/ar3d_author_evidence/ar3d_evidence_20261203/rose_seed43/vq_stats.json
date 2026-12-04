@@ -1,0 +1,27 @@
+{
+  "stage": "VQ_decode_to_sparse_structure",
+  "seed": 43,
+  "vq_model": "yejunliang23/3DVQVAE",
+  "vq_checkpoint_sha256": "883a8510d7e7de6a7bd1943a513e546e863ae087da1396b9316b5b75e5c2e3e4",
+  "input_mesh_tokens": 1024,
+  "sparse_coord_shape": [
+    2534,
+    4
+  ],
+  "sparse_coord_min": [
+    0,
+    17,
+    19,
+    0
+  ],
+  "sparse_coord_max": [
+    0,
+    45,
+    44,
+    62
+  ],
+  "unique_sparse_coords": 2534,
+  "decode_seconds": 0.15134590300021955,
+  "peak_allocated_gib": 0.3696932792663574,
+  "sparse_coords_sha256": "a001a3a6789320e24a683e6cf7586fcec159dcc1c386be6aaeed4ded4768d2f6"
+}

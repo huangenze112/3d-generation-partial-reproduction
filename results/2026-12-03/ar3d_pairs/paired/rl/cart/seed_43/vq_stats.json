@@ -1,0 +1,14 @@
+{
+  "model_key": "rl",
+  "prompt_key": "cart",
+  "seed": 43,
+  "vq_model": "yejunliang23/3DVQVAE",
+  "vq_checkpoint_sha256": "883a8510d7e7de6a7bd1943a513e546e863ae087da1396b9316b5b75e5c2e3e4",
+  "sparse_coord_shape": [
+    6139,
+    4
+  ],
+  "unique_sparse_coords": 6139,
+  "seconds": 0.3687702120000722,
+  "coords_sha256": "92fc17f7dbf8fb52a271795cca817e22f152939549e4a202211089f0220db1f5"
+}

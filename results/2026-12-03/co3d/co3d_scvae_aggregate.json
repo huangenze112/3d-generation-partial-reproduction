@@ -1,0 +1,25 @@
+{
+  "n_independent_objects": 6,
+  "n_successful_resolution_cases": 12,
+  "n_scvae_md_greater_than_direct": 12,
+  "n_scvae_fscore_lower_than_direct": 12,
+  "by_resolution": {
+    "256": {
+      "n_objects": 6,
+      "mean_direct_md_x1e6": 0.15665250955892376,
+      "mean_scvae_md_x1e6": 0.7601595389824342,
+      "mean_direct_fscore": 0.7059396499604147,
+      "mean_scvae_fscore": 0.33438288869690924,
+      "median_latent_tokens": 609.0
+    },
+    "512": {
+      "n_objects": 6,
+      "mean_direct_md_x1e6": 0.020159168922368752,
+      "mean_scvae_md_x1e6": 0.13985774546988952,
+      "mean_direct_fscore": 0.8911072192996519,
+      "mean_scvae_fscore": 0.6325256876060082,
+      "median_latent_tokens": 2630.5
+    }
+  },
+  "metric_scope": "Both outputs compared with the same TRELLIS-generated input mesh; shape only, no material."
+}

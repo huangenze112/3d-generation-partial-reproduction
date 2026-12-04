@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_scvae_20261203/toybus_592_89246_179000/256/shape_scvae_reconstruction.ply",
+  "label": "toybus_592_89246_179000_256_scvae",
+  "original_bounds": [
+    [
+      -0.3521312475204468,
+      -0.3345041871070862,
+      -0.4998764395713806
+    ],
+    [
+      0.35210633277893066,
+      0.33388274908065796,
+      0.49863845109939575
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    -1.245737075805664e-05,
+    -0.00031071901321411133,
+    -0.0006189942359924316
+  ],
+  "normalization_scale": 1.0014873181592976,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

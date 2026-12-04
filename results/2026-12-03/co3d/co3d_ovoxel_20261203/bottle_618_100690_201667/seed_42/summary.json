@@ -1,0 +1,16 @@
+{
+  "item_id": "bottle_618_100690_201667",
+  "category": "bottle",
+  "seed": 42,
+  "input_glb_sha256": "15f877fac24d9c7146b8e066ea86e09cf36bd9124aed827931770ce2957b2568",
+  "conversion_256_seconds": 6.505199010000069,
+  "vxz_256_bytes": 585853,
+  "conversion_512_seconds": 8.515058909000118,
+  "vxz_512_bytes": 1991087,
+  "metrics_seconds": 5.000510136000003,
+  "md_x1e6_256": 0.0006825599442371029,
+  "fscore_256": 0.9935569998550663,
+  "md_x1e6_512": 8.984717508606955e-05,
+  "fscore_512": 0.9996984991294875,
+  "status": "ok"
+}

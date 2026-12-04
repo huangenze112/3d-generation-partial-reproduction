@@ -1,0 +1,18 @@
+{
+  "input_glb": "/home/ubuntu/repro/co3d_trellis_20261203/bottle_618_100690_201667/seed_42/asset.glb",
+  "resolution": 512,
+  "original_vertices": 4761,
+  "original_faces": 8210,
+  "voxels": 361151,
+  "reconstructed_vertices": 361151,
+  "reconstructed_faces": 722320,
+  "vxz_bytes": 1991087,
+  "ply_bytes": 13724193,
+  "normalization": "centered, longest side 0.99999",
+  "sampling": "100000 points each, numpy seeds 42 and 100+resolution",
+  "surface_distance_l1_sum": 0.003107536533188323,
+  "original_to_rec": 0.00155324004909598,
+  "rec_to_original": 0.001554296484092343,
+  "p95_original_to_rec": 0.003036332220001432,
+  "p95_rec_to_original": 0.0030284048794600345
+}

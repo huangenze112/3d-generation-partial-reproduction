@@ -1,0 +1,14 @@
+{
+  "item_id": "toybus_592_89246_179000",
+  "resolution": 256,
+  "seed": 42,
+  "direct_md_x1e6": 0.3594429191995395,
+  "direct_fscore": 0.4934410597927418,
+  "scvae_seconds": 10.569402017999892,
+  "metric_seconds": 2.8864958399999523,
+  "latent_tokens": 840,
+  "scvae_md_x1e6": 1.9709445110971688,
+  "scvae_fscore": 0.09194679909773797,
+  "status": "ok",
+  "metric_sample_seed": 20261203
+}

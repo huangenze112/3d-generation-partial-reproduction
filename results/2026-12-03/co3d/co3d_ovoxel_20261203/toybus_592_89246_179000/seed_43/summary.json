@@ -1,0 +1,16 @@
+{
+  "item_id": "toybus_592_89246_179000",
+  "category": "toybus",
+  "seed": 43,
+  "input_glb_sha256": "ecf4fed67a460f2617383ba50bb1a475e3b1d45af70935a614615c39bc036495",
+  "conversion_256_seconds": 5.857052232999649,
+  "vxz_256_bytes": 1401976,
+  "conversion_512_seconds": 13.284759332999784,
+  "vxz_512_bytes": 5998501,
+  "metrics_seconds": 8.576734708000004,
+  "md_x1e6_256": 0.386174645099119,
+  "fscore_256": 0.21195499462417544,
+  "md_x1e6_512": 0.08513887310499703,
+  "fscore_512": 0.5508937663462686,
+  "status": "ok"
+}

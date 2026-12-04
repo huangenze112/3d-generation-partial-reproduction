@@ -1,0 +1,13 @@
+{
+  "model_key": "base",
+  "prompt_key": "rose",
+  "seed": 42,
+  "surface_pipeline": "/home/ubuntu/repro/3DGen-R1/ar3d_trellis_local",
+  "pipeline_config_sha256": "5c6fdf2992a2a863e7ca83ffd5455b53465991b52661d5906efa44438ff70da4",
+  "pipeline_load_seconds_shared": 78.445258148,
+  "surface_generation_seconds": 3.5505509700000175,
+  "glb_export_seconds": 10.160727412000028,
+  "input_sparse_coords": 2474,
+  "glb_bytes": 1419312,
+  "glb_sha256": "420e12084b56ab722883cd19bbceceaba35e2cd84eb3458f899eae17f31bf79b"
+}

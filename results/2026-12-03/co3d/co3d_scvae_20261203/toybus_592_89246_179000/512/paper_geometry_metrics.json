@@ -1,0 +1,24 @@
+{
+  "reference": "/home/ubuntu/repro/co3d_trellis_20261203/toybus_592_89246_179000/seed_42/asset.glb",
+  "reference_vertices": 13420,
+  "reference_faces": 20644,
+  "reference_normalization": "centered, longest side 0.99999; prediction meshes retain the coordinate frame from this same conversion",
+  "samples_per_mesh": 1000000,
+  "squared_distance_threshold": 1e-08,
+  "seed": 20261213,
+  "metric": "paper Eq. 10 MD, Eq. 12-13 mesh F-score",
+  "predictions": {
+    "/home/ubuntu/repro/co3d_scvae_20261203/toybus_592_89246_179000/512/shape_scvae_reconstruction.ply": {
+      "md": 2.129106853806423e-07,
+      "md_times_1e6": 0.2129106853806423,
+      "reference_to_prediction_mean_squared": 2.5972353264950984e-07,
+      "prediction_to_reference_mean_squared": 1.6609783811177476e-07,
+      "precision": 0.573821,
+      "recall": 0.574313,
+      "fscore": 0.5740668945837333,
+      "seconds": 3.991971053999805,
+      "vertices": 1566639,
+      "faces": 3245078
+    }
+  }
+}

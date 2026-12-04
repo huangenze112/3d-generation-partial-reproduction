@@ -1,0 +1,7 @@
+input_image,trellis_seed,ovoxel_resolution,surface_distance_sum,active_voxels,vxz_bytes
+custom_teapot_input_1024.png,1,256,3.1664159905631095e-05,139336,839308
+custom_teapot_input_1024.png,1,512,1.1259110578976106e-05,557498,2872153
+custom_teapot_input_1024.png,2,256,3.0333172617247328e-05,138429,834920
+custom_teapot_input_1024.png,2,512,1.1000415724993218e-05,553753,2851500
+custom_teapot_input_1024.png,3,256,3.0081242584856227e-05,141029,862554
+custom_teapot_input_1024.png,3,512,1.1141321010654792e-05,564866,2953903

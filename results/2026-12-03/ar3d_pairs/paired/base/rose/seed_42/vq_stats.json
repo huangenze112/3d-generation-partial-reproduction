@@ -1,0 +1,14 @@
+{
+  "model_key": "base",
+  "prompt_key": "rose",
+  "seed": 42,
+  "vq_model": "yejunliang23/3DVQVAE",
+  "vq_checkpoint_sha256": "883a8510d7e7de6a7bd1943a513e546e863ae087da1396b9316b5b75e5c2e3e4",
+  "sparse_coord_shape": [
+    2474,
+    4
+  ],
+  "unique_sparse_coords": 2474,
+  "seconds": 0.8935927710000442,
+  "coords_sha256": "bdae5d97698e87cfe0c896c64e015c756a660a772956f490bad0f66727605c4a"
+}

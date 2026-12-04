@@ -1,0 +1,10 @@
+{
+  "base_render_sha256": "73467df0e888dc2648af3ec6f84860e5cc1e9368ae640dbe2f381fc1a73486f4",
+  "rl_render_sha256": "4ae110b7ba3c4839905a0600db3502375851dfebe4e7aaa76a5696ac4856bd3a",
+  "comparison_sha256": "9aee6fb17300deaf0a003e3f87422c596fdd97a7a8293efdb46e3b4bba10c52c",
+  "prompt_key": "rose",
+  "seed": 42,
+  "camera_note": "Both meshes independently normalized; same four-view camera rig; not 3D registered.",
+  "observation": "Leaves visible in both outputs although prompt forbids leaves.",
+  "scope_note": "One matched prompt and seed is not a model-level performance estimate or RL causal test."
+}

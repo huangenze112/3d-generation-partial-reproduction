@@ -1,0 +1,14 @@
+{
+  "item_id": "bottle_618_100690_201667",
+  "resolution": 256,
+  "seed": 42,
+  "direct_md_x1e6": 0.0006825599442371029,
+  "direct_fscore": 0.9935569998550663,
+  "scvae_seconds": 94.60552496499986,
+  "metric_seconds": 2.9836395259999335,
+  "latent_tokens": 321,
+  "scvae_md_x1e6": 0.022461569789486092,
+  "scvae_fscore": 0.5803509717688089,
+  "status": "ok",
+  "metric_sample_seed": 20261203
+}

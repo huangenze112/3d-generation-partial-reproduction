@@ -1,0 +1,21 @@
+{
+  "model_key": "rl",
+  "repo_id": "IvanTang/3DGen-R1",
+  "model_snapshot": "e4d0e00071e68837fbe1b1f820d6966a8aed99ee",
+  "official_repo_commit": "204b808ce041feaa80f497096aaa10365a76b390",
+  "prompt_key": "rose",
+  "description": "A deep red rose with smooth, gently curled petals, a long, slender green stem, and a minimalistic form without leaves or thorns.",
+  "formatted_prompt": "Please generate a 3D mesh based on the prompt I provided: A deep red rose with smooth, gently curled petals, a long, slender green stem, and a minimalistic form without leaves or thorns.",
+  "seed": 43,
+  "generation_parameters": {
+    "max_new_tokens": 2048,
+    "top_k": 8192,
+    "top_p": 0.7,
+    "temperature": 0.7
+  },
+  "model_load_seconds_shared": 94.066155095,
+  "generation_seconds": 29.043834758000003,
+  "token_count": 1024,
+  "all_token_ids_valid": true,
+  "raw_response_sha256": "b86b65b78e5ecec0edc8ee1672e665b8946aa5a694f8a60b92f99170cee6c105"
+}

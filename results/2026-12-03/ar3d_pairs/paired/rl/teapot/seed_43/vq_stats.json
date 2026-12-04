@@ -1,0 +1,14 @@
+{
+  "model_key": "rl",
+  "prompt_key": "teapot",
+  "seed": 43,
+  "vq_model": "yejunliang23/3DVQVAE",
+  "vq_checkpoint_sha256": "883a8510d7e7de6a7bd1943a513e546e863ae087da1396b9316b5b75e5c2e3e4",
+  "sparse_coord_shape": [
+    15210,
+    4
+  ],
+  "unique_sparse_coords": 15210,
+  "seconds": 0.3885258259999773,
+  "coords_sha256": "a67ea3bba440af76eca26c50607112bb042fa8a07425a1ad9389a640a39dd785"
+}

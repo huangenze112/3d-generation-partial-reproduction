@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_ovoxel_20261203/bottle_618_100690_201667/seed_42/256/teapot_256.ply",
+  "label": "bottle_618_100690_201667_256_direct",
+  "original_bounds": [
+    [
+      -0.17012867331504822,
+      -0.5,
+      -0.17068013548851013
+    ],
+    [
+      0.17011338472366333,
+      0.4999846816062927,
+      0.17061889171600342
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    -7.644295692443848e-06,
+    -7.659196853637695e-06,
+    -3.0621886253356934e-05
+  ],
+  "normalization_scale": 1.000015318628364,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "case": "rose_seed42",
+    "A": "rl",
+    "B": "base"
+  },
+  {
+    "case": "rose_seed43",
+    "A": "rl",
+    "B": "base"
+  },
+  {
+    "case": "teapot_seed42",
+    "A": "rl",
+    "B": "base"
+  },
+  {
+    "case": "teapot_seed43",
+    "A": "base",
+    "B": "rl"
+  },
+  {
+    "case": "lantern_seed42",
+    "A": "base",
+    "B": "rl"
+  },
+  {
+    "case": "lantern_seed43",
+    "A": "base",
+    "B": "rl"
+  },
+  {
+    "case": "cart_seed42",
+    "A": "rl",
+    "B": "base"
+  },
+  {
+    "case": "cart_seed43",
+    "A": "base",
+    "B": "rl"
+  }
+]

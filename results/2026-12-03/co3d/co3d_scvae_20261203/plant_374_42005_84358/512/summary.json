@@ -1,0 +1,14 @@
+{
+  "item_id": "plant_374_42005_84358",
+  "resolution": 512,
+  "seed": 42,
+  "direct_md_x1e6": 0.03470046034218647,
+  "direct_fscore": 0.8146827034533526,
+  "scvae_seconds": 10.69833526299999,
+  "metric_seconds": 5.318628727000032,
+  "latent_tokens": 2022,
+  "scvae_md_x1e6": 0.24656110926617428,
+  "scvae_fscore": 0.40510800151060944,
+  "status": "ok",
+  "metric_sample_seed": 20261213
+}

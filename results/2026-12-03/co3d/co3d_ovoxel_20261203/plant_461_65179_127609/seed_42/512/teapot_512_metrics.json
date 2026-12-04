@@ -1,0 +1,18 @@
+{
+  "input_glb": "/home/ubuntu/repro/co3d_trellis_20261203/plant_461_65179_127609/seed_42/asset.glb",
+  "resolution": 512,
+  "original_vertices": 25680,
+  "original_faces": 33542,
+  "voxels": 2201358,
+  "reconstructed_vertices": 2201358,
+  "reconstructed_faces": 4597508,
+  "vxz_bytes": 12825068,
+  "ply_bytes": 86184123,
+  "normalization": "centered, longest side 0.99999",
+  "sampling": "100000 points each, numpy seeds 42 and 100+resolution",
+  "surface_distance_l1_sum": 0.006969073085138397,
+  "original_to_rec": 0.0035054528119883447,
+  "rec_to_original": 0.0034636202731500526,
+  "p95_original_to_rec": 0.006615774989031931,
+  "p95_rec_to_original": 0.006441147970332084
+}

@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/rl_control_20261203/paired/rl/cart/seed_43/asset.glb",
+  "label": "rl_cart_seed_43",
+  "original_bounds": [
+    [
+      -0.2286936491727829,
+      -0.16609878838062286,
+      -0.4981382191181183
+    ],
+    [
+      0.23121535778045654,
+      0.2071908563375473,
+      0.4990285634994507
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.0012608543038368225,
+    0.02054603397846222,
+    0.00044517219066619873
+  ],
+  "normalization_scale": 1.0028412673103628,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

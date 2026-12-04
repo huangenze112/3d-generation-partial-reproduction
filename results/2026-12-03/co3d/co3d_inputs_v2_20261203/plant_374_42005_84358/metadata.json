@@ -1,0 +1,46 @@
+{
+  "item_id": "plant_374_42005_84358",
+  "category": "plant",
+  "sequence": "374_42005_84358",
+  "dataset": "CO3Dv2 single-sequence subset",
+  "dataset_repository": "https://github.com/facebookresearch/co3d",
+  "source_archives": [
+    "https://dl.fbaipublicfiles.com/co3dv2_231130/plant_000_singlesequence.zip",
+    "https://dl.fbaipublicfiles.com/co3dv2_231130/plant_001_singlesequence.zip"
+  ],
+  "license_file": "plant/LICENSE",
+  "source_frame": "plant/374_42005_84358/images/frame000153.jpg",
+  "source_mask": "plant/374_42005_84358/masks/frame000153.png",
+  "source_image_sha256": "7c34d2e7f940ea9dfcd14689dff0a84cb2140ee29f6ad3a71e1db5c4f939f210",
+  "source_mask_sha256": "edd77495f87a794b2f99dda42c8edd63bca3948089cde2b819c1f0a947f1793e",
+  "prepared_input_sha256": "72a789a863f80c2585c28aad65c74c45780c4a5691144aa2594ace45ac8c5f75",
+  "source_selection_score": 0.1818142361111111,
+  "preprocessing": {
+    "raw_size": [
+      1761,
+      990
+    ],
+    "crop_box": [
+      448,
+      0,
+      1328,
+      942
+    ],
+    "mask_bbox": [
+      552,
+      31,
+      1224,
+      838
+    ]
+  },
+  "heldout_views": [
+    {
+      "frame": "plant/374_42005_84358/images/frame000019.jpg",
+      "sha256": "f942c83829eb3a63ab550ee7736db21ac719b61f8069f7dc0904098c2da8169b"
+    },
+    {
+      "frame": "plant/374_42005_84358/images/frame000087.jpg",
+      "sha256": "609fff769d079ea9f3b55aa5b7122015b1ce59bf0139606616ac2baa70e2373a"
+    }
+  ]
+}

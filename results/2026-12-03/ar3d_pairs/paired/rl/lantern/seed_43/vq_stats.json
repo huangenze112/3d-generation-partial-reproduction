@@ -1,0 +1,14 @@
+{
+  "model_key": "rl",
+  "prompt_key": "lantern",
+  "seed": 43,
+  "vq_model": "yejunliang23/3DVQVAE",
+  "vq_checkpoint_sha256": "883a8510d7e7de6a7bd1943a513e546e863ae087da1396b9316b5b75e5c2e3e4",
+  "sparse_coord_shape": [
+    9954,
+    4
+  ],
+  "unique_sparse_coords": 9954,
+  "seconds": 0.3773449079999409,
+  "coords_sha256": "b1c267ffe8333ac15432ff44891142b306712232e159ff1c0b40bf71cff10a1c"
+}

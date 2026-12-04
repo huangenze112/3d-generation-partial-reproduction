@@ -1,0 +1,17 @@
+{
+  "input": "/home/ubuntu/repro/co3d_ovoxel_20261203/plant_461_65179_127609/seed_42/512/teapot_512.vxz",
+  "resolution": 512,
+  "input_ovoxels": 2201358,
+  "latent_tokens": 5149,
+  "latent_channels": 32,
+  "reconstruction_vertices": 2201358,
+  "reconstruction_faces": 4597952,
+  "read_seconds": 0.36519946699991124,
+  "load_seconds": 13.558410492999883,
+  "encode_seconds": 2.349048464000134,
+  "decode_seconds": 1.7673666499999854,
+  "peak_allocated_gib": 4.106556415557861,
+  "output_ply_bytes": 86189895,
+  "latent_npz_bytes": 620413,
+  "method": "Official shape SC-VAE encoder and decoder on direct mesh-to-O-Voxel input; no texture or image model"
+}

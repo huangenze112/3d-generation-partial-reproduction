@@ -1,0 +1,13 @@
+{
+  "model_key": "base",
+  "prompt_key": "cart",
+  "seed": 42,
+  "surface_pipeline": "/home/ubuntu/repro/3DGen-R1/ar3d_trellis_local",
+  "pipeline_config_sha256": "5c6fdf2992a2a863e7ca83ffd5455b53465991b52661d5906efa44438ff70da4",
+  "pipeline_load_seconds_shared": 78.445258148,
+  "surface_generation_seconds": 3.298317500000053,
+  "glb_export_seconds": 13.764703203000067,
+  "input_sparse_coords": 6952,
+  "glb_bytes": 1579692,
+  "glb_sha256": "2dca990c418679de558f15051eef5dd62c41a3e11cc3e5beb2ed6194acec1cef"
+}

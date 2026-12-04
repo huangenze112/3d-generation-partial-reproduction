@@ -1,0 +1,19 @@
+{
+  "item_id": "bottle_618_100690_201667",
+  "category": "bottle",
+  "input_image_sha256": "a77c64342bfb87ba78ef546d11fe85bddf354112dc9ee6b99e0a47d4e75be7b9",
+  "source_frame": "bottle/618_100690_201667/images/frame000041.jpg",
+  "model": "microsoft/TRELLIS-image-large",
+  "seed": 43,
+  "sparse_structure_steps": 25,
+  "slat_steps": 25,
+  "model_load_seconds_shared": 40.85933421699997,
+  "glb_simplify": 0.95,
+  "texture_size": 1024,
+  "inference_seconds": 4.965934173000051,
+  "glb_export_seconds": 13.048089225000012,
+  "peak_allocated_gib": 9.767813682556152,
+  "glb_bytes": 1243104,
+  "glb_sha256": "d517807e765467cee5c3e08c46ed023c4e9e3e325e6ab52179a6b71fecbb3243",
+  "status": "ok"
+}

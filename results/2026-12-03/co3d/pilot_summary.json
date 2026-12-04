@@ -1,0 +1,20 @@
+{
+  "source_json": "output\\三篇论文追加实验_2026-12-01\\three_paper_additional_results\\seed_geometry_metrics.json",
+  "source_json_sha256": "7c987bd4d0b0f0321bca80ec2cd5151140e3309c821e11bc0329437db7c6a2fe",
+  "input_image": "output\\自选图片_TRELLIS_茶壶_2026-12-01\\custom_teapot_input_1024.png",
+  "input_image_sha256": "75803585493e75aa02a4b148e8784f214a07b480ed775d6ee15ff568a7e7b7c6",
+  "n_independent_images": 1,
+  "n_generated_meshes": 3,
+  "mean_direct_conversion_distance": {
+    "256": 3.069285836924488e-05,
+    "512": 1.1133615771541372e-05
+  },
+  "mean_vxz_bytes": {
+    "256": 845594,
+    "512": 2892518.6666666665
+  },
+  "mean_seed_pairwise_distance": 0.011330032100280127,
+  "distance_ratio_256_over_512": 2.7567736303330026,
+  "storage_ratio_512_over_256": 3.4206944073239245,
+  "metric_note": "50k surface samples each; mean unsigned point-to-opposite-triangle-mesh distance in both directions, summed"
+}

@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_ovoxel_20261203/plant_247_26441_50907/seed_42/512/teapot_512.ply",
+  "label": "plant_247_26441_50907_512_direct",
+  "original_bounds": [
+    [
+      -0.4999387264251709,
+      -0.3703967332839966,
+      -0.29017311334609985
+    ],
+    [
+      0.499992311000824,
+      0.37036609649658203,
+      0.2902037501335144
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    2.6792287826538086e-05,
+    -1.531839370727539e-05,
+    1.531839370727539e-05
+  ],
+  "normalization_scale": 1.0000689673301697,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

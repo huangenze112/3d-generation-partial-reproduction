@@ -1,0 +1,13 @@
+{
+  "model_key": "base",
+  "prompt_key": "teapot",
+  "seed": 42,
+  "surface_pipeline": "/home/ubuntu/repro/3DGen-R1/ar3d_trellis_local",
+  "pipeline_config_sha256": "5c6fdf2992a2a863e7ca83ffd5455b53465991b52661d5906efa44438ff70da4",
+  "pipeline_load_seconds_shared": 78.445258148,
+  "surface_generation_seconds": 4.374522144000025,
+  "glb_export_seconds": 18.95440475700002,
+  "input_sparse_coords": 12064,
+  "glb_bytes": 1675312,
+  "glb_sha256": "79a1bd20a44edc99ae2a961d41fcabf74312166db33d354d473c7bb69625b00f"
+}

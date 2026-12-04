@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_trellis_20261203/toybus_592_89246_179000/seed_43/asset.glb",
+  "label": "toybus_592_89246_179000_seed_43",
+  "original_bounds": [
+    [
+      -0.44283154606819153,
+      -0.28588390350341797,
+      -0.35663941502571106
+    ],
+    [
+      0.47965800762176514,
+      0.24907371401786804,
+      0.35508882999420166
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.018413230776786804,
+    -0.018405094742774963,
+    -0.0007752925157546997
+  ],
+  "normalization_scale": 1.0840231154922044,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

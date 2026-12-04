@@ -1,0 +1,21 @@
+{
+  "model_key": "base",
+  "repo_id": "yejunliang23/ShapeLLM-7B-omni",
+  "model_snapshot": "b9922e4feb9bfbffe5f1c9941146b8a8f1fb124e",
+  "official_repo_commit": "204b808ce041feaa80f497096aaa10365a76b390",
+  "prompt_key": "cart",
+  "description": "A small wooden cart with four black wheels, an open rectangular cargo bed, and a long front handle.",
+  "formatted_prompt": "Please generate a 3D mesh based on the prompt I provided: A small wooden cart with four black wheels, an open rectangular cargo bed, and a long front handle.",
+  "seed": 43,
+  "generation_parameters": {
+    "max_new_tokens": 2048,
+    "top_k": 8192,
+    "top_p": 0.7,
+    "temperature": 0.7
+  },
+  "model_load_seconds_shared": 91.58735955500003,
+  "generation_seconds": 38.37165475699999,
+  "token_count": 1024,
+  "all_token_ids_valid": true,
+  "raw_response_sha256": "c65282c9480a7b2dda69d7e72632e0b27b32cf5aa526253f7960ad52e9a42ca8"
+}

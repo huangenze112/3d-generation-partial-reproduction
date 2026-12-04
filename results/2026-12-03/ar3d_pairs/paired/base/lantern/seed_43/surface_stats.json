@@ -1,0 +1,13 @@
+{
+  "model_key": "base",
+  "prompt_key": "lantern",
+  "seed": 43,
+  "surface_pipeline": "/home/ubuntu/repro/3DGen-R1/ar3d_trellis_local",
+  "pipeline_config_sha256": "5c6fdf2992a2a863e7ca83ffd5455b53465991b52661d5906efa44438ff70da4",
+  "pipeline_load_seconds_shared": 78.445258148,
+  "surface_generation_seconds": 4.278998334999983,
+  "glb_export_seconds": 17.410397226999976,
+  "input_sparse_coords": 9717,
+  "glb_bytes": 1835736,
+  "glb_sha256": "78490603a97786d062d83691c27bbeb34af0ecd6724bd52c0539b656152f6cd8"
+}

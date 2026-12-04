@@ -1,0 +1,98 @@
+[
+  {
+    "prompt": "rose",
+    "seed": 42,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "rose",
+    "seed": 42,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "rose",
+    "seed": 43,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "rose",
+    "seed": 43,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "teapot",
+    "seed": 42,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "teapot",
+    "seed": 42,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "teapot",
+    "seed": 43,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "teapot",
+    "seed": 43,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "lantern",
+    "seed": 42,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "lantern",
+    "seed": 42,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "lantern",
+    "seed": 43,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "lantern",
+    "seed": 43,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "cart",
+    "seed": 42,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "cart",
+    "seed": 42,
+    "model": "rl",
+    "valid": true
+  },
+  {
+    "prompt": "cart",
+    "seed": 43,
+    "model": "base",
+    "valid": true
+  },
+  {
+    "prompt": "cart",
+    "seed": 43,
+    "model": "rl",
+    "valid": true
+  }
+]

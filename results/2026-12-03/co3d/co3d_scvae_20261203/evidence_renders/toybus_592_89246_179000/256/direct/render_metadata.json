@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_ovoxel_20261203/toybus_592_89246_179000/seed_42/256/teapot_256.ply",
+  "label": "toybus_592_89246_179000_256_direct",
+  "original_bounds": [
+    [
+      -0.35196077823638916,
+      -0.3338388502597809,
+      -0.5
+    ],
+    [
+      0.35197609663009644,
+      0.33367031812667847,
+      0.4994485378265381
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    7.659196853637695e-06,
+    -8.42660665512085e-05,
+    -0.00027573108673095703
+  ],
+  "normalization_scale": 1.0005517664517887,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

@@ -1,0 +1,19 @@
+{
+  "item_id": "toybus_592_89246_179000",
+  "category": "toybus",
+  "input_image_sha256": "85676eb9b9842f9fea8a3a51b60ee4d1bb597e16f26e25b34495361dd214fb3f",
+  "source_frame": "toybus/592_89246_179000/images/frame000081.jpg",
+  "model": "microsoft/TRELLIS-image-large",
+  "seed": 43,
+  "sparse_structure_steps": 25,
+  "slat_steps": 25,
+  "model_load_seconds_shared": 40.85933421699997,
+  "glb_simplify": 0.95,
+  "texture_size": 1024,
+  "inference_seconds": 5.815989203000072,
+  "glb_export_seconds": 18.553649210999993,
+  "peak_allocated_gib": 9.92476511001587,
+  "glb_bytes": 1868140,
+  "glb_sha256": "ecf4fed67a460f2617383ba50bb1a475e3b1d45af70935a614615c39bc036495",
+  "status": "ok"
+}

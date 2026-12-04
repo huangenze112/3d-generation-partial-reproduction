@@ -1,0 +1,18 @@
+{
+  "input_glb": "/home/ubuntu/repro/co3d_trellis_20261203/toybus_592_89246_179000/seed_43/asset.glb",
+  "resolution": 512,
+  "original_vertices": 14786,
+  "original_faces": 24632,
+  "voxels": 967345,
+  "reconstructed_vertices": 967345,
+  "reconstructed_faces": 2240790,
+  "vxz_bytes": 5998501,
+  "ply_bytes": 40738632,
+  "normalization": "centered, longest side 0.99999",
+  "sampling": "100000 points each, numpy seeds 42 and 100+resolution",
+  "surface_distance_l1_sum": 0.004652032711364882,
+  "original_to_rec": 0.0023385993883712863,
+  "rec_to_original": 0.002313433322993596,
+  "p95_original_to_rec": 0.004213391529928334,
+  "p95_rec_to_original": 0.004125173439267228
+}

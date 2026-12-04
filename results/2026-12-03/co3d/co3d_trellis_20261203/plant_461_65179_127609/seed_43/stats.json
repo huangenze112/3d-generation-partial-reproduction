@@ -1,0 +1,19 @@
+{
+  "item_id": "plant_461_65179_127609",
+  "category": "plant",
+  "input_image_sha256": "fa2d83a23a9d740b8d75c619db4b434765942b83a1db3cf424d370c0870b1c32",
+  "source_frame": "plant/461_65179_127609/images/frame000101.jpg",
+  "model": "microsoft/TRELLIS-image-large",
+  "seed": 43,
+  "sparse_structure_steps": 25,
+  "slat_steps": 25,
+  "model_load_seconds_shared": 40.85933421699997,
+  "glb_simplify": 0.95,
+  "texture_size": 1024,
+  "inference_seconds": 6.433815047000053,
+  "glb_export_seconds": 35.823558450000064,
+  "peak_allocated_gib": 10.679630756378174,
+  "glb_bytes": 2778572,
+  "glb_sha256": "e1489f3c865ca44ad47a2a7ddabfd51986f3478669e5d22f915cf1c6a35b62ff",
+  "status": "ok"
+}

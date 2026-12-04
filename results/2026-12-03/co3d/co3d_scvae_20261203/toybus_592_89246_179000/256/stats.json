@@ -1,0 +1,17 @@
+{
+  "input": "/home/ubuntu/repro/co3d_ovoxel_20261203/toybus_592_89246_179000/seed_42/256/teapot_256.vxz",
+  "resolution": 256,
+  "input_ovoxels": 333646,
+  "latent_tokens": 840,
+  "latent_channels": 32,
+  "reconstruction_vertices": 333646,
+  "reconstruction_faces": 772112,
+  "read_seconds": 0.16130829500025357,
+  "load_seconds": 6.3018292709998605,
+  "encode_seconds": 0.5526681669998652,
+  "decode_seconds": 0.06354811300025176,
+  "peak_allocated_gib": 1.9557199478149414,
+  "output_ply_bytes": 14041429,
+  "latent_npz_bytes": 101389,
+  "method": "Official shape SC-VAE encoder and decoder on direct mesh-to-O-Voxel input; no texture or image model"
+}

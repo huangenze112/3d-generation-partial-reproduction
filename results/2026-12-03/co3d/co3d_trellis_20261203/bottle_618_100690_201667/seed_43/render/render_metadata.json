@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_trellis_20261203/bottle_618_100690_201667/seed_43/asset.glb",
+  "label": "bottle_618_100690_201667_seed_43",
+  "original_bounds": [
+    [
+      -0.16900348663330078,
+      -0.4998626410961151,
+      -0.17781414091587067
+    ],
+    [
+      0.17029212415218353,
+      0.4995132386684418,
+      0.17979896068572998
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.0006443187594413757,
+    -0.00017470121383666992,
+    0.000992409884929657
+  ],
+  "normalization_scale": 1.0006245100047744,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

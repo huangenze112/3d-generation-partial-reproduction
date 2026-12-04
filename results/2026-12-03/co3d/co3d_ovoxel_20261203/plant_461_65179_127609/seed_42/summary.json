@@ -1,0 +1,16 @@
+{
+  "item_id": "plant_461_65179_127609",
+  "category": "plant",
+  "seed": 42,
+  "input_glb_sha256": "64be439bc342cb90b0fdd6870796dd50c9a232ab7b9e4f28db76957037bb3b3e",
+  "conversion_256_seconds": 9.589603786000225,
+  "vxz_256_bytes": 3428589,
+  "conversion_512_seconds": 24.943126441999993,
+  "vxz_512_bytes": 12825068,
+  "metrics_seconds": 12.04659149400004,
+  "md_x1e6_256": 0.2638733667297405,
+  "fscore_256": 0.5479286210911253,
+  "md_x1e6_512": 0.030227970171168347,
+  "fscore_512": 0.8463492849965344,
+  "status": "ok"
+}

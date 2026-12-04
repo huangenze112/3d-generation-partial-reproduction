@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/rl_control_20261203/paired/rl/lantern/seed_43/asset.glb",
+  "label": "rl_lantern_seed_43",
+  "original_bounds": [
+    [
+      -0.23181980848312378,
+      -0.5002485513687134,
+      -0.23221802711486816
+    ],
+    [
+      0.2328478842973709,
+      0.49966859817504883,
+      0.22685466706752777
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.0005140379071235657,
+    -0.0002899765968322754,
+    -0.0026816800236701965
+  ],
+  "normalization_scale": 1.0000828573210045,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

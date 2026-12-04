@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/rl_control_20261203/paired/base/rose/seed_42/asset.glb",
+  "label": "base_rose_seed_42",
+  "original_bounds": [
+    [
+      -0.21345362067222595,
+      -0.50063157081604,
+      -0.19207891821861267
+    ],
+    [
+      0.22998261451721191,
+      0.4810512065887451,
+      0.17890866100788116
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.008264496922492981,
+    -0.009790182113647461,
+    -0.006585128605365753
+  ],
+  "normalization_scale": 1.0186590037197545,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

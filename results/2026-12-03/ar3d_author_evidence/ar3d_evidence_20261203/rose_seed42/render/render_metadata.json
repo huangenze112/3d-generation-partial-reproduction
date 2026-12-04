@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/ar3d_evidence_20261203/rose_seed42/generated_rose.glb",
+  "label": "seed42",
+  "original_bounds": [
+    [
+      -0.22278891503810883,
+      -0.5007801055908203,
+      -0.1924000233411789
+    ],
+    [
+      0.2293931245803833,
+      0.48343759775161743,
+      0.1898738294839859
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.0033021047711372375,
+    -0.00867125391960144,
+    -0.0012630969285964966
+  ],
+  "normalization_scale": 1.0160353716499562,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

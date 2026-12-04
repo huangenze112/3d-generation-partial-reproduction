@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_trellis_20261203/plant_374_42005_84358/seed_43/asset.glb",
+  "label": "plant_374_42005_84358_seed_43",
+  "original_bounds": [
+    [
+      -0.24398866295814514,
+      -0.5011385679244995,
+      -0.2782124876976013
+    ],
+    [
+      0.2958447337150574,
+      0.49778926372528076,
+      0.28198927640914917
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    0.025928035378456116,
+    -0.001674652099609375,
+    0.0018883943557739258
+  ],
+  "normalization_scale": 1.0010733191290195,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

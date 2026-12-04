@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": {
+    "42": {
+      "prompt_matches_author_csv": true,
+      "author_id_matches_csv": true,
+      "raw_response_sha256_matches": true,
+      "raw_tokens_match_saved_json": true,
+      "all_1024_tokens_valid": true,
+      "coordinates_match_stats": true,
+      "coordinates_sha256_matches": true,
+      "GLB_sha256_matches": true,
+      "GLB_faces_match_stats": true,
+      "GLB_has_texture": true
+    },
+    "43": {
+      "prompt_matches_author_csv": true,
+      "author_id_matches_csv": true,
+      "raw_response_sha256_matches": true,
+      "raw_tokens_match_saved_json": true,
+      "all_1024_tokens_valid": true,
+      "coordinates_match_stats": true,
+      "coordinates_sha256_matches": true,
+      "GLB_sha256_matches": true,
+      "GLB_faces_match_stats": true,
+      "GLB_has_texture": true
+    }
+  }
+}

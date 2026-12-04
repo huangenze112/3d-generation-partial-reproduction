@@ -1,0 +1,69 @@
+{
+  "input": "/home/ubuntu/repro/co3d_scvae_20261203/bottle_618_100690_201667/512/shape_scvae_reconstruction.ply",
+  "label": "bottle_618_100690_201667_512_scvae",
+  "original_bounds": [
+    [
+      -0.17014360427856445,
+      -0.4997483193874359,
+      -0.1706874668598175
+    ],
+    [
+      0.17005997896194458,
+      0.5000090599060059,
+      0.1706019639968872
+    ]
+  ],
+  "rotated_reference_z_up_to_y_up": false,
+  "normalization_center_after_axis_rotation": [
+    -4.1812658309936523e-05,
+    0.00013037025928497314,
+    -4.2751431465148926e-05
+  ],
+  "normalization_scale": 1.0002426795856507,
+  "camera": "orthographic",
+  "xmag": 0.68,
+  "ymag": 0.68,
+  "views": [
+    [
+      "front",
+      [
+        0,
+        0.12,
+        1.4
+      ]
+    ],
+    [
+      "side",
+      [
+        1.4,
+        0.12,
+        0
+      ]
+    ],
+    [
+      "back",
+      [
+        0,
+        0.12,
+        -1.4
+      ]
+    ],
+    [
+      "quarter",
+      [
+        1.0,
+        0.22,
+        1.0
+      ]
+    ]
+  ],
+  "canvas": [
+    1024,
+    1090
+  ],
+  "single_view": [
+    512,
+    512
+  ],
+  "purpose": "qualitative side-by-side; each mesh independently centered and scaled, no 3D registration"
+}

@@ -1,0 +1,24 @@
+{
+  "reference": "/home/ubuntu/repro/co3d_trellis_20261203/plant_374_42005_84358/seed_42/asset.glb",
+  "reference_vertices": 15092,
+  "reference_faces": 19058,
+  "reference_normalization": "centered, longest side 0.99999; prediction meshes retain the coordinate frame from this same conversion",
+  "samples_per_mesh": 1000000,
+  "squared_distance_threshold": 1e-08,
+  "seed": 20261203,
+  "metric": "paper Eq. 10 MD, Eq. 12-13 mesh F-score",
+  "predictions": {
+    "/home/ubuntu/repro/co3d_scvae_20261203/plant_374_42005_84358/256/shape_scvae_reconstruction.ply": {
+      "md": 6.646302599722991e-07,
+      "md_times_1e6": 0.6646302599722991,
+      "reference_to_prediction_mean_squared": 1.0594020079617692e-06,
+      "prediction_to_reference_mean_squared": 2.6985851198282907e-07,
+      "precision": 0.24666,
+      "recall": 0.194543,
+      "fscore": 0.21752334585213606,
+      "seconds": 1.7272674800001369,
+      "vertices": 165778,
+      "faces": 359252
+    }
+  }
+}

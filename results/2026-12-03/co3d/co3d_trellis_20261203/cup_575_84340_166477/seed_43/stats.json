@@ -1,0 +1,19 @@
+{
+  "item_id": "cup_575_84340_166477",
+  "category": "cup",
+  "input_image_sha256": "921c7e271dc43b1d74c47c6aff6db9b386ae9f596419da78ae655c56d576b91c",
+  "source_frame": "cup/575_84340_166477/images/frame000041.jpg",
+  "model": "microsoft/TRELLIS-image-large",
+  "seed": 43,
+  "sparse_structure_steps": 25,
+  "slat_steps": 25,
+  "model_load_seconds_shared": 40.85933421699997,
+  "glb_simplify": 0.95,
+  "texture_size": 1024,
+  "inference_seconds": 5.867703234000146,
+  "glb_export_seconds": 10.774236226999847,
+  "peak_allocated_gib": 9.623916625976562,
+  "glb_bytes": 1021248,
+  "glb_sha256": "916ccd7d2b37e37cfcbc1c80b65bea7d7029133c5b0b3e3a5da679952671258c",
+  "status": "ok"
+}
